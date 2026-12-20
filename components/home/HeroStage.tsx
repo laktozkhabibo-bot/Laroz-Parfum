@@ -56,7 +56,7 @@ export function HeroStage({ scenes, showcase, wa }: { scenes: Scene[]; showcase:
             </div>
           ) : null,
         )}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,34,56,.86)_0%,rgba(26,34,56,.78)_45%,rgba(26,34,56,.94)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(35,35,35,.86)_0%,rgba(35,35,35,.78)_45%,rgba(35,35,35,.94)_100%)]" />
         <div className="lines absolute inset-0" />
       </div>
 

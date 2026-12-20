@@ -2,7 +2,8 @@ import type { Product, Variant, CategorySlug, FamilySlug, Locale } from "./types
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-export const CATEGORY_SLUGS: CategorySlug[] = ["men", "women", "unisex", "oud", "oriental", "musk"];
+/** Same order and names as the categories on larozparfum.com */
+export const CATEGORY_SLUGS: CategorySlug[] = ["oriental", "families", "unisex", "men", "women", "oud", "musk", "gifts"];
 export const FAMILY_SLUGS: FamilySlug[] = ["woody", "floral", "oriental", "fresh", "sweet"];
 
 /** Prefix a /public path with the basePath (GitHub Pages sub-folder). Leaves data: and http(s): URLs alone. */

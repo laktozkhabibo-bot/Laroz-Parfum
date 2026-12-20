@@ -2,29 +2,32 @@
   "meta": {
     "homeTitle": "Laroz Parfum | Oud, Musk & Oriental Perfumes in Şanlıurfa",
     "homeDesc": "Men's, women's and unisex perfumes, oud and musk from Laroz in Şanlıurfa. Shipping across Türkiye, cash on delivery and quick WhatsApp orders.",
-    "shopTitle": "All Perfumes",
+    "shopTitle": "All Products",
     "shopDesc": "Browse every Laroz perfume: men, women, unisex, oud, oriental and musk — filter by fragrance family, price and size.",
-    "categoryDesc": "Laroz {name} perfumes priced in Turkish lira, with shipping across Türkiye and cash on delivery.",
+    "categoryDesc": "{name} at Laroz, priced in Turkish lira, with shipping across Türkiye and cash on delivery.",
     "productDesc": "{name} by Laroz Parfum, {sizes}, from {price}. Order now via WhatsApp or pay cash on delivery.",
     "cartTitle": "Checkout",
-    "successTitle": "Order received"
+    "successTitle": "Order received",
+    "aboutTitle": "About Us",
+    "aboutDesc": "Laroz Parfum in Şanlıurfa: a curated selection of luxury Gulf and oriental perfumes. Get to know us and visit our store.",
+    "categoriesTitle": "All Categories",
+    "categoriesDesc": "Browse Laroz perfumes by category: men, women, unisex, oud, oriental and musk.",
+    "loginTitle": "Sign in",
+    "loginDesc": "Sign in to your Laroz Parfum account."
   },
   "nav": {
     "home": "Home",
-    "shop": "All Perfumes",
+    "shop": "All Products",
     "offers": "Offers",
     "visit": "Visit Us",
     "cart": "Cart",
     "menu": "Menu",
     "search": "Search perfumes…",
-    "language": "Language"
+    "language": "Language",
+    "categories": "All Categories",
+    "about": "About Us",
+    "login": "Sign in"
   },
-  "announce": [
-    "Free shipping on orders over {amount}",
-    "Cash on delivery across Türkiye",
-    "Order in one minute on WhatsApp",
-    "A selection from Arabian and international houses"
-  ],
   "hero": {
     "eyebrow": "A perfume house in Şanlıurfa",
     "title": "A scent that is told\nbefore it is seen",
@@ -34,12 +37,14 @@
   },
   "categories": {
     "title": "Shop by category",
-    "men": "Men",
-    "women": "Women",
-    "unisex": "Unisex",
-    "oud": "Oud",
-    "oriental": "Oriental",
-    "musk": "Musk"
+    "oriental": "Oriental Perfumes",
+    "families": "Scents (Fragrance Families)",
+    "unisex": "Unisex Perfumes",
+    "men": "Men's Perfumes",
+    "women": "Women's Perfumes",
+    "oud": "Oud Perfumes",
+    "musk": "Musk Perfumes",
+    "gifts": "Gift Sets"
   },
   "families": {
     "title": "Fragrance family",
@@ -72,8 +77,6 @@
     "title": "Visit us",
     "subtitle": "Come and try your favourite scent in our store",
     "address": "Address",
-    "hours": "Opening hours",
-    "hoursValue": "Every day 10:00 – 22:00",
     "directions": "Directions",
     "whatsapp": "Message us on WhatsApp"
   },
@@ -105,7 +108,7 @@
     "category": "Category"
   },
   "shop": {
-    "title": "All Perfumes",
+    "title": "All Products",
     "results": "{count} perfumes",
     "filters": "Filters",
     "category": "Category",
@@ -176,7 +179,10 @@
     "links": "Links",
     "contact": "Contact",
     "rights": "All rights reserved",
-    "demo": "Demo version"
+    "demo": "Demo version",
+    "policies": "Our Policies",
+    "mainLinks": "Main Links",
+    "stayInTouch": "Stay in Touch"
   },
   "common": {
     "currency": "₺",
@@ -207,5 +213,45 @@
     "helpTitle": "Need help choosing?",
     "helpText": "Message us and we'll suggest the right scent.",
     "storeTitle": "Our store"
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "title": "Laroz Parfum | لاروز للعطور",
+    "tagline": "Luxury has an address… and distinction leaves an unforgettable mark",
+    "p1": "At Laroz Parfum we believe a perfume is more than a scent: it is identity, presence, and a message that speaks for your personality before your words do. That is why we built our store as a refined destination for lovers of luxury and those who seek something unique, carefully selecting some of the rarest and finest original Gulf perfumes, of high quality and rich composition.",
+    "p2": "We offer a carefully chosen collection of royal perfumes that blend Eastern authenticity with a modern touch: rich, long-lasting scents that leave an unforgettable trace on every occasion. Every note at Laroz is crafted to give you a sense of prestige and reflect a refined taste worthy of strong personalities and a distinguished presence.",
+    "p3": "At Laroz Parfum we care about authenticity, quality and distinction, and we are committed to a refined, seamless online shopping experience, with customer service that attends to every detail to earn your lasting satisfaction and trust.",
+    "closing": "Laroz Parfum… because luxury is never chosen at random; it is acquired with care.",
+    "v1": "Authenticity",
+    "v2": "Quality",
+    "v3": "Distinction"
+  },
+  "pages": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "returns": "Exchange & Return Policy",
+    "arabicOnly": "This text is taken from the shop's own website and is currently available in Arabic only.",
+    "returnNote": "A separate exchange and return page has not been published yet. Here is what the Terms of Use say about cancellation, returns and refunds:"
+  },
+  "login": {
+    "title": "Sign in",
+    "register": "New account",
+    "welcome": "Welcome to Laroz",
+    "welcomeSub": "Sign in to follow your orders and addresses.",
+    "id": "Email or phone number",
+    "password": "Password",
+    "name": "Full name",
+    "submit": "Sign in",
+    "submitRegister": "Create account",
+    "demoNote": "This is a demo: customer accounts are switched on when the official store launches. Nothing you typed was sent or saved.",
+    "guest": "You can order now without an account.",
+    "guestCta": "Shop as a guest",
+    "owner": "Store owner sign-in"
+  },
+  "cats": {
+    "title": "All Categories",
+    "sub": "Browse Laroz perfumes by category",
+    "count": "{n} perfumes",
+    "soon": "Coming soon"
   }
 }

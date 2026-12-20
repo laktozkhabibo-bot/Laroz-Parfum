@@ -8,16 +8,16 @@ export const theme = {
   colors: {
     paper: "#faf7f1", // page background (warm cream)
     card: "#ffffff", // cards and panels
-    fg: "#1a2238", // main text (deep midnight)
+    fg: "#232323", // main text (charcoal)
     well: "#ffffff", // background behind product photos
-    night: "#1a2238", // dark sections, primary buttons
-    nightSoft: "#243052", // lighter shade for dark sections
+    night: "#232323", // dark sections, primary buttons (charcoal, as on larozparfum.com)
+    nightSoft: "#2f2f2f", // lighter shade for dark sections
     sand: "#f2eadb", // soft alternate section background
     gold: "#c99832", // the shop's own brand gold (from larozparfum.com)
     goldInk: "#94701f", // gold for text on light backgrounds (readable)
     goldSoft: "#f1dfb4", // pale gold: ribbon, tints
     rose: "#b4655c", // discount badge
-    muted: "#5d6478", // secondary text
+    muted: "#6b6760", // secondary text
   },
   logo: {
     // Full logo image (PNG/SVG/WebP in /public/brand/). Leave "" to use mark + text below.

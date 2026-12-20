@@ -28,7 +28,7 @@ import { writeProductsFile } from "./placeholder-data";
 
 const SITE = "https://larozparfum.com";
 // Their category id → our category bar
-const CATEGORY_MAP: Record<number, CategorySlug> = { 6: "men", 7: "women", 4: "unisex", 9: "oud", 1: "oriental", 12: "musk" };
+const CATEGORY_MAP: Record<number, CategorySlug> = { 1: "oriental", 2: "families", 4: "unisex", 6: "men", 7: "women", 9: "oud", 12: "musk", 15: "gifts" };
 
 type RawListItem = { id: number; name: string; slug: string; base_price: number; price: number; discount?: { discount_amount: number | null; discountType: number }; is_new?: boolean; is_featured?: number; total_sales?: number; brand?: { name: string } | null; thumbnail_image?: string };
 type RawDetail = { id: number; name: string; permalink: string; oldPrice: number; price: number; description?: string | null; summary?: string | null; galleryImages?: { regular: string; zoom: string }[]; brand?: { name: string } | null };

@@ -11,7 +11,6 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { CartDrawer } from "@/components/CartDrawer";
 import { BackToTop } from "@/components/BackToTop";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
@@ -53,7 +52,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="min-h-dvh">
         <I18nProvider locale={locale} messages={messages}>
           <MotionProvider>
-            <AnnouncementBar locale={locale} />
             <Header />
             <main id="main">{children}</main>
             <Footer locale={locale} />

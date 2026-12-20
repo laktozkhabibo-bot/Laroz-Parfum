@@ -471,7 +471,7 @@ textarea {
   border-radius: 50%;
   background: #fff;
   border: 3px solid var(--c-gold);
-  box-shadow: 0 2px 8px rgba(26, 34, 56, 0.2);
+  box-shadow: 0 2px 8px rgba(35, 35, 35, 0.2);
   cursor: grab;
 }
 .range2 input[type="range"]::-moz-range-thumb {

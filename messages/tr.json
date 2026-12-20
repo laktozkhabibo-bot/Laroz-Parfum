@@ -2,29 +2,32 @@
   "meta": {
     "homeTitle": "Laroz Parfüm | Şanlıurfa'da Oud, Misk ve Oryantal Parfümler",
     "homeDesc": "Laroz'dan erkek, kadın ve unisex parfümler, oud ve misk. Tüm Türkiye'ye kargo, kapıda ödeme ve WhatsApp ile hızlı sipariş.",
-    "shopTitle": "Tüm Parfümler",
+    "shopTitle": "Tüm Ürünler",
     "shopDesc": "Laroz'un tüm parfümleri: erkek, kadın, unisex, oud, oryantal ve misk. Koku ailesi, fiyat ve hacme göre filtreleyin.",
-    "categoryDesc": "Laroz {name} parfümleri — Türk lirası fiyatlar, tüm Türkiye'ye kargo ve kapıda ödeme.",
+    "categoryDesc": "Laroz'da {name} — Türk lirası fiyatlar, tüm Türkiye'ye kargo ve kapıda ödeme.",
     "productDesc": "Laroz Parfüm'den {name}, {sizes}, {price}'den başlayan fiyatlarla. WhatsApp veya kapıda ödeme ile hemen sipariş verin.",
     "cartTitle": "Siparişi Tamamla",
-    "successTitle": "Siparişiniz Alındı"
+    "successTitle": "Siparişiniz Alındı",
+    "aboutTitle": "Hakkımızda",
+    "aboutDesc": "Şanlıurfa'da Laroz Parfum: özenle seçilmiş lüks Körfez ve oryantal parfümler. Bizi tanıyın ve ziyaret edin.",
+    "categoriesTitle": "Tüm Kategoriler",
+    "categoriesDesc": "Laroz parfümlerini kategoriye göre keşfedin: erkek, kadın, unisex, oud, oryantal ve misk.",
+    "loginTitle": "Giriş Yap",
+    "loginDesc": "Laroz Parfum hesabınıza giriş yapın."
   },
   "nav": {
     "home": "Ana Sayfa",
-    "shop": "Tüm Parfümler",
+    "shop": "Tüm Ürünler",
     "offers": "Kampanyalar",
     "visit": "Mağazamız",
     "cart": "Sepet",
     "menu": "Menü",
     "search": "Parfüm ara…",
-    "language": "Dil"
+    "language": "Dil",
+    "categories": "Tüm Kategoriler",
+    "about": "Hakkımızda",
+    "login": "Giriş Yap"
   },
-  "announce": [
-    "{amount} üzeri siparişlerde ücretsiz kargo",
-    "Tüm Türkiye'de kapıda ödeme",
-    "WhatsApp ile 1 dakikada sipariş",
-    "Arap ve dünya parfüm evlerinden seçkiler"
-  ],
   "hero": {
     "eyebrow": "Şanlıurfa'nın parfüm evi",
     "title": "Görülmeden önce\nhissedilen koku",
@@ -34,12 +37,14 @@
   },
   "categories": {
     "title": "Kategoriye Göre",
-    "men": "Erkek",
-    "women": "Kadın",
-    "unisex": "Unisex",
-    "oud": "Oud",
-    "oriental": "Oryantal",
-    "musk": "Misk"
+    "oriental": "Oryantal Parfümler",
+    "families": "Kokular (Koku Aileleri)",
+    "unisex": "Unisex Parfümler",
+    "men": "Erkek Parfümleri",
+    "women": "Kadın Parfümleri",
+    "oud": "Oud Parfümleri",
+    "musk": "Misk Parfümleri",
+    "gifts": "Hediye Setleri"
   },
   "families": {
     "title": "Koku Ailesi",
@@ -72,8 +77,6 @@
     "title": "Mağazamız",
     "subtitle": "Favori kokunuzu mağazamızda deneyin",
     "address": "Adres",
-    "hours": "Çalışma Saatleri",
-    "hoursValue": "Her gün 10:00 – 22:00",
     "directions": "Yol Tarifi",
     "whatsapp": "WhatsApp'tan Yazın"
   },
@@ -105,7 +108,7 @@
     "category": "Kategori"
   },
   "shop": {
-    "title": "Tüm Parfümler",
+    "title": "Tüm Ürünler",
     "results": "{count} parfüm",
     "filters": "Filtreler",
     "category": "Kategori",
@@ -176,7 +179,10 @@
     "links": "Bağlantılar",
     "contact": "İletişim",
     "rights": "Tüm hakları saklıdır",
-    "demo": "Demo sürüm"
+    "demo": "Demo sürüm",
+    "policies": "Politikalarımız",
+    "mainLinks": "Ana Bağlantılar",
+    "stayInTouch": "İletişimde Kalın"
   },
   "common": {
     "currency": "₺",
@@ -207,5 +213,45 @@
     "helpTitle": "Seçim için yardım mı lazım?",
     "helpText": "Bize yazın, size uygun kokuyu önerelim.",
     "storeTitle": "Mağazamız"
+  },
+  "about": {
+    "eyebrow": "Hakkımızda",
+    "title": "Laroz Parfum | لاروز للعطور",
+    "tagline": "Lüksün bir adresi… seçkinliğin unutulmaz bir izi var",
+    "p1": "Laroz Parfum olarak parfümün yalnızca bir koku olmadığına; bir kimlik, bir duruş ve kişiliğinizi sözlerinizden önce anlatan bir mesaj olduğuna inanıyoruz. Bu yüzden mağazamızı lüks tutkunları ve farklılık arayanlar için seçkin bir adres olarak kurduk; yüksek kaliteli ve zengin bileşimli, en nadir ve en seçkin orijinal Körfez parfümlerini özenle seçiyoruz.",
+    "p2": "Doğu'nun özgünlüğünü modern bir dokunuşla buluşturan, özenle seçilmiş kraliyet parfümleri sunuyoruz; uzun süre kalıcı, her ortamda unutulmaz bir iz bırakan zengin kokular. Laroz'daki her nota, size heybet hissi vermek ve güçlü kişiliğe, seçkin duruşa yakışan zarif bir zevki yansıtmak için tasarlandı.",
+    "p3": "Laroz Parfum'da özgünlüğe, kaliteye ve seçkinliğe önem veriyor; memnuniyetinizi ve kalıcı güveninizi sağlamak için en ince ayrıntıyı önemseyen müşteri hizmetiyle zarif ve akıcı bir online alışveriş deneyimi sunmayı taahhüt ediyoruz.",
+    "closing": "Laroz Parfum… çünkü lüks rastgele seçilmez, özenle edinilir.",
+    "v1": "Özgünlük",
+    "v2": "Kalite",
+    "v3": "Seçkinlik"
+  },
+  "pages": {
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Koşulları",
+    "returns": "Değişim ve İade Politikası",
+    "arabicOnly": "Bu metin mağazanın kendi sitesinden alınmıştır ve şimdilik yalnızca Arapça olarak mevcuttur.",
+    "returnNote": "Değişim ve iade için henüz ayrı bir sayfa yayımlanmadı. Kullanım Koşulları'nın iptal, iade ve geri ödeme maddeleri:"
+  },
+  "login": {
+    "title": "Giriş Yap",
+    "register": "Yeni Hesap",
+    "welcome": "Laroz'a hoş geldiniz",
+    "welcomeSub": "Siparişlerinizi ve adreslerinizi takip etmek için giriş yapın.",
+    "id": "E-posta veya telefon numarası",
+    "password": "Şifre",
+    "name": "Ad Soyad",
+    "submit": "Giriş",
+    "submitRegister": "Hesap Oluştur",
+    "demoNote": "Bu bir demo sürümüdür: müşteri hesapları resmi mağaza açıldığında etkinleşir. Yazdıklarınızın hiçbiri gönderilmedi veya kaydedilmedi.",
+    "guest": "Şimdi hesap açmadan sipariş verebilirsiniz.",
+    "guestCta": "Misafir olarak alışveriş",
+    "owner": "Mağaza sahibi girişi"
+  },
+  "cats": {
+    "title": "Tüm Kategoriler",
+    "sub": "Laroz parfümlerini kategoriye göre keşfedin",
+    "count": "{n} parfüm",
+    "soon": "Yakında"
   }
 }

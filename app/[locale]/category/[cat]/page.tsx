@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     locale: locale as Locale,
     path: `category/${cat}`,
-    title: { ar: `عطور ${name}`, tr: `${name} Parfümler`, en: `${name} Perfumes` }[locale as Locale],
+    title: name,
     description: translate(m, "meta.categoryDesc", { name }),
   });
 }
@@ -28,6 +28,5 @@ export default async function CategoryPage({ params }: Props) {
   const { locale, cat } = await params;
   const m = getMessages(locale as Locale);
   const name = translate(m, `categories.${cat}`);
-  const title = { ar: `عطور ${name}`, tr: `${name} Parfümler`, en: `${name} Perfumes` }[locale as Locale];
-  return <ShopView category={cat as CategorySlug} title={title} />;
+  return <ShopView category={cat as CategorySlug} title={name} />;
 }

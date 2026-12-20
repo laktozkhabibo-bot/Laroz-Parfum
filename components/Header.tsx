@@ -5,10 +5,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { useI18n } from "./I18nProvider";
 import { Logo } from "./Logo";
-import { IconBag, IconClose, IconMenu, IconSearch } from "./Icons";
+import { IconBag, IconClose, IconMenu, IconSearch, IconUser } from "./Icons";
 import { useCart, drawer, useMounted } from "@/lib/store";
 import { locales, localeNames, localeShort } from "@/lib/i18n";
-import { CATEGORY_SLUGS } from "@/lib/catalog";
 import type { Locale } from "@/lib/types";
 
 export function useSwitchLocale() {
@@ -52,6 +51,7 @@ export function Header() {
   const count = mounted ? items.reduce((s, i) => s + i.qty, 0) : 0;
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [sale, setSale] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -62,22 +62,37 @@ export function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   useEffect(() => setMenu(false), [pathname]);
+  // ?sale=1 tells "offers" apart from "all products" (read on the client: the site is a static export)
+  useEffect(() => {
+    const read = () => setSale(new URLSearchParams(window.location.search).get("sale") === "1");
+    read();
+    window.addEventListener("popstate", read);
+    const id = window.setInterval(read, 600);
+    return () => {
+      window.removeEventListener("popstate", read);
+      window.clearInterval(id);
+    };
+  }, [pathname]);
   useEffect(() => {
     document.documentElement.style.overflow = menu ? "hidden" : "";
   }, [menu]);
 
   const home = pathname === `/${locale}` || pathname === `/${locale}/`;
   const dark = home && !scrolled && !menu;
+  const inShop = pathname.includes("/shop");
   const nav = [
-    { href: `/${locale}/`, label: t("nav.home") },
-    { href: `/${locale}/shop/`, label: t("nav.shop") },
-    { href: `/${locale}/shop/?sale=1`, label: t("nav.offers") },
-    { href: `/${locale}/#visit`, label: t("nav.visit") },
+    { href: `/${locale}/`, label: t("nav.home"), active: home },
+    { href: `/${locale}/shop/`, label: t("nav.shop"), active: inShop && !sale },
+    { href: `/${locale}/categories/`, label: t("nav.categories"), active: pathname.includes("/categor") },
+    { href: `/${locale}/shop/?sale=1`, label: t("nav.offers"), active: inShop && sale },
+    { href: `/${locale}/about/`, label: t("nav.about"), active: pathname.includes("/about") },
   ];
+  const loginHref = `/${locale}/login/`;
+  const onLogin = pathname.includes("/login");
 
   return (
     <>
-      <header className={`sticky top-0 z-40 transition-[background-color,box-shadow,color] duration-500 ${dark ? "on-dark bg-night text-white" : `bg-card/90 text-fg backdrop-blur-xl ${scrolled ? "shadow-[0_10px_30px_-22px_rgba(26,34,56,.45)]" : ""}`}`}>
+      <header className={`sticky top-0 z-40 transition-[background-color,box-shadow,color] duration-500 ${dark ? "on-dark bg-night text-white" : `bg-card/90 text-fg backdrop-blur-xl ${scrolled ? "shadow-[0_10px_30px_-22px_rgba(35,35,35,.45)]" : ""}`}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 md:h-20 md:px-8">
           <button onClick={() => setMenu(true)} className="-ms-2 grid h-11 w-11 place-items-center rounded-full md:hidden" aria-label={t("nav.menu")}>
             <IconMenu />
@@ -87,21 +102,26 @@ export function Header() {
               <Logo light={dark} />
             </span>
           </Link>
-          <nav className={`mx-auto hidden items-center gap-9 text-[15px] font-medium md:flex ${dark ? "text-white/85" : "text-fg/80"}`}>
-            {nav.map((n, i) => {
-              const active = i === 0 ? home : i === 1 ? pathname.includes("/shop") : false;
-              return (
-                <Link key={n.href} href={n.href} className="group relative py-2 transition-colors hover:text-gold">
-                  {n.label}
-                  <span className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-center rounded-full bg-gold transition-transform duration-500 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
-                </Link>
-              );
-            })}
+          <nav className={`mx-auto hidden items-center gap-5 text-sm font-medium md:flex lg:gap-8 lg:text-[15px] ${dark ? "text-white/85" : "text-fg/80"}`}>
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href} aria-current={n.active ? "page" : undefined} className={`group relative whitespace-nowrap py-2 transition-colors hover:text-gold ${n.active ? (dark ? "text-white" : "text-fg") : ""}`}>
+                {n.label}
+                <span className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-center rounded-full bg-gold transition-transform duration-500 ${n.active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+              </Link>
+            ))}
           </nav>
-          <LangSwitch className="hidden md:flex" light={dark} />
+          <LangSwitch className="hidden xl:flex" light={dark} />
           <button onClick={() => router.push(`/${locale}/shop/?focus=1`)} className="grid h-11 w-11 place-items-center rounded-full hover:text-gold" aria-label={t("nav.search")}>
             <IconSearch />
           </button>
+          <Link
+            href={loginHref}
+            aria-label={t("nav.login")}
+            className={`grid h-11 w-11 place-items-center rounded-full transition-colors lg:flex lg:w-auto lg:gap-2 lg:border lg:px-4 lg:text-sm lg:font-medium ${dark ? "lg:border-white/25 hover:text-gold lg:hover:border-gold" : "lg:border-fg/15 hover:text-gold lg:hover:border-gold"} ${onLogin ? "text-gold lg:border-gold" : ""}`}
+          >
+            <IconUser size={21} />
+            <span className="hidden lg:inline">{t("nav.login")}</span>
+          </Link>
           <button data-cart-icon onClick={() => drawer.open()} className="relative -me-2 grid h-11 w-11 place-items-center rounded-full hover:text-gold" aria-label={t("nav.cart")}>
             <IconBag />
             <span
@@ -120,7 +140,7 @@ export function Header() {
           <m.div className="fixed inset-0 z-50 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="absolute inset-0 bg-black/25 backdrop-blur-sm" onClick={() => setMenu(false)} />
             <m.aside
-              className="absolute inset-y-0 start-0 flex w-[84%] max-w-sm flex-col bg-card p-6 shadow-2xl"
+              className="absolute inset-y-0 start-0 flex w-[84%] max-w-sm flex-col overflow-y-auto bg-card p-6 shadow-2xl"
               initial={{ x: locale === "ar" ? "100%" : "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: locale === "ar" ? "100%" : "-100%" }}
@@ -135,20 +155,18 @@ export function Header() {
               <nav className="mt-10 flex flex-col">
                 {nav.map((n, i) => (
                   <m.div key={n.href} initial={{ opacity: 0, x: locale === "ar" ? 20 : -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.05 }}>
-                    <Link href={n.href} className="font-display block border-b border-fg/10 py-4 text-xl text-fg">
+                    <Link href={n.href} onClick={() => setMenu(false)} className={`font-display flex items-center justify-between border-b border-fg/10 py-4 text-xl ${n.active ? "text-gold-ink" : "text-fg"}`}>
                       {n.label}
+                      {n.active && <span className="h-1.5 w-1.5 rotate-45 bg-gold" />}
                     </Link>
                   </m.div>
                 ))}
               </nav>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {CATEGORY_SLUGS.map((c) => (
-                  <Link key={c} href={`/${locale}/category/${c}/`} className="rounded-full border border-fg/15 px-4 py-2 text-sm text-fg/80">
-                    {t(`categories.${c}`)}
-                  </Link>
-                ))}
-              </div>
-              <div className="mt-auto">
+              <Link href={loginHref} onClick={() => setMenu(false)} className="btn-night mt-6 flex items-center justify-center gap-2 rounded-full py-3.5 text-[15px]">
+                <IconUser size={19} />
+                {t("nav.login")}
+              </Link>
+              <div className="mt-auto pt-8">
                 <p className="mb-3 text-xs tracking-widest text-muted">{t("nav.language")}</p>
                 <LangSwitch className="w-fit" />
               </div>

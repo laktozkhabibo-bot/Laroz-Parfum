@@ -6,7 +6,7 @@ export type Locale = "ar" | "tr" | "en";
 export type Localized = { ar: string; tr: string; en: string };
 
 /** Category bar: رجالي، نسائي، مشترك، عود، شرقي، مسك */
-export type CategorySlug = "men" | "women" | "unisex" | "oud" | "oriental" | "musk";
+export type CategorySlug = "oriental" | "families" | "unisex" | "men" | "women" | "oud" | "musk" | "gifts";
 /** Fragrance family filter */
 export type FamilySlug = "woody" | "floral" | "oriental" | "fresh" | "sweet";
 export type Occasion = "daily" | "evening" | "special";

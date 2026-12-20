@@ -19,7 +19,7 @@ export function BackToTop() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label={t("home.toTop")}
-      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] start-5 z-30 hidden md:grid h-12 w-12 place-items-center rounded-full bg-night text-white shadow-[0_12px_28px_-12px_rgba(26,34,56,.7)] transition-[opacity,transform] duration-500 hover:-translate-y-1 ${show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] start-5 z-30 hidden md:grid h-12 w-12 place-items-center rounded-full bg-night text-white shadow-[0_12px_28px_-12px_rgba(35,35,35,.7)] transition-[opacity,transform] duration-500 hover:-translate-y-1 ${show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
     >
       <IconArrowUp size={20} />
     </button>

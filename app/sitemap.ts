@@ -2,12 +2,13 @@ import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
 import { locales } from "@/lib/i18n";
 import { CATEGORY_SLUGS } from "@/lib/catalog";
+import { POLICY_SLUGS } from "@/data/pages";
 import { site } from "@/site.config";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "shop/", ...CATEGORY_SLUGS.map((c) => `category/${c}/`), ...products.filter((p) => p.visible).map((p) => `product/${p.slug}/`)];
+  const paths = ["", "shop/", "categories/", "about/", ...POLICY_SLUGS.map((s) => `page/${s}/`), ...CATEGORY_SLUGS.map((c) => `category/${c}/`), ...products.filter((p) => p.visible).map((p) => `product/${p.slug}/`)];
   const now = new Date();
   return paths.flatMap((p) =>
     locales.map((l) => ({

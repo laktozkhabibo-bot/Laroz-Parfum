@@ -11,6 +11,7 @@ import type { Locale } from "@/lib/types";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProductRail } from "@/components/ProductRail";
 import { JsonLd } from "@/components/JsonLd";
+import { CategoryGrid } from "@/components/CategoryGrid";
 import { HeroStage, type Scene, type Showcase } from "@/components/home/HeroStage";
 import { Ribbon } from "@/components/home/Ribbon";
 import { CountUp } from "@/components/home/CountUp";
@@ -46,13 +47,12 @@ export default async function Home({ params }: Props) {
     image: `${site.url}/og/home.jpg`,
     telephone: `+${site.whatsapp}`,
     email: site.email,
-    sameAs: site.instagram ? [site.instagram] : undefined,
+    sameAs: [site.instagram, site.facebook, site.tiktok].filter(Boolean),
     priceRange: "₺₺",
     currenciesAccepted: "TRY",
     paymentAccepted: "Cash, Credit Card, Bank Transfer",
     address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.district, addressRegion: site.address.city, postalCode: site.address.postalCode, addressCountry: site.address.country },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "22:00" }],
   };
 
   const visible = products.filter((p) => p.visible && p.images.length);
@@ -71,7 +71,6 @@ export default async function Home({ params }: Props) {
     href: k === "world" ? `/${locale}/shop/` : `/${locale}/category/${k}/`,
   }));
   const brands = [...new Set(products.filter((p) => p.visible && p.brand).map((p) => brandLabel(p.brand, locale)))];
-  const catIcon = { men: IconSparkle, women: IconFlower, unisex: IconDrop, oud: IconSparkle, oriental: IconSparkle, musk: IconDrop } as const;
 
   return (
     <>
@@ -85,65 +84,8 @@ export default async function Home({ params }: Props) {
 
       {/* ───────── CATEGORIES ───────── */}
       <section id="categories" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-10 md:px-8 md:pt-16">
-        <SectionHeader eyebrow={t("categories.title")} title={t("home.categoriesSub")} href={`/${locale}/shop/`} cta={t("sections.viewAll")} />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-          {CATEGORY_SLUGS.map((c, i) => {
-            const img = catImage(c);
-            const big = i === 0;
-            const Icon = catIcon[c];
-            return (
-              <Link
-                key={c}
-                href={`/${locale}/category/${c}/`}
-                data-reveal="scale"
-                style={{ ["--i" as string]: i }}
-                className={`lift group relative isolate overflow-hidden rounded-[26px] bg-night ${big ? "col-span-2 aspect-[16/11] md:row-span-2 md:aspect-auto" : i === 5 ? "aspect-square md:col-span-2 md:aspect-[2/1]" : "aspect-square"}`}
-              >
-                {img && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={asset(img)}
-                    srcSet={img.startsWith("/categories/") ? `${asset(img.replace(".webp", "-400.webp"))} 400w, ${asset(img)} 800w` : undefined}
-                    sizes={big ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                    alt=""
-                    loading="lazy"
-                    className="img-fade absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-lux)] group-hover:scale-[1.06]"
-                  />
-                )}
-                <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(26,34,56,.88),rgba(26,34,56,.15)_60%,transparent)]" />
-                <div className="flex h-full flex-col justify-between p-4 md:p-6">
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur md:h-11 md:w-11">
-                    <Icon size={18} />
-                  </span>
-                  <div className="flex items-end justify-between gap-2">
-                    <span className={`font-display text-white ${big ? "text-3xl md:text-5xl" : "text-xl md:text-2xl"}`}>{t(`categories.${c}`)}</span>
-                    <span className="grid h-9 w-9 shrink-0 translate-y-1 place-items-center rounded-full bg-gold text-night opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 md:h-11 md:w-11">
-                      <IconArrow size={17} className="rtl:rotate-180" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-          <Link
-            href={`/${locale}/shop/`}
-            data-reveal="scale"
-            style={{ ["--i" as string]: 6 }}
-            className="lift on-dark group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-[26px] bg-night p-4 text-white md:col-span-2 md:aspect-[2/1] md:p-6"
-          >
-            <div className="dots absolute inset-0 -z-10" />
-            <div className="absolute -end-10 -top-10 -z-10 h-40 w-40 rounded-full border-[18px] border-gold/25 transition-transform duration-[1.2s] group-hover:scale-110 md:h-56 md:w-56" />
-            <span className="font-display text-4xl text-gold md:text-6xl" dir="ltr">
-              {products.filter((p) => p.visible).length}
-            </span>
-            <div className="flex items-end justify-between gap-2">
-              <span className="font-display text-xl md:text-2xl">{t("nav.shop")}</span>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold text-night md:h-11 md:w-11">
-                <IconArrow size={17} className="rtl:rotate-180" />
-              </span>
-            </div>
-          </Link>
-        </div>
+        <SectionHeader eyebrow={t("categories.title")} title={t("home.categoriesSub")} href={`/${locale}/categories/`} cta={t("sections.viewAll")} />
+        <CategoryGrid locale={locale} />
       </section>
 
       {/* ───────── BEST SELLERS ───────── */}
@@ -239,38 +181,6 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto max-w-7xl px-5 pt-24 md:px-8 md:pt-32">
         <SectionHeader eyebrow={t("sections.offers")} title={t("sections.offersSub")} href={`/${locale}/shop/?sale=1`} cta={t("sections.viewAll")} />
         <ProductRail kind="offers" />
-      </section>
-
-      {/* ───────── VISIT US ───────── */}
-      <section id="visit" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-24 md:px-8 md:pt-32">
-        <SectionHeader eyebrow={t("visit.title")} title={t("visit.subtitle")} />
-        <div className="grid gap-4 md:grid-cols-5 md:gap-5">
-          <div data-reveal="side" className="space-y-6 rounded-[26px] bg-card p-6 ring-1 ring-fg/[.06] md:col-span-2 md:p-9">
-            {[
-              { icon: <IconPin size={20} />, label: t("visit.address"), value: <span dir="ltr" className="block text-start">{site.address.street}<br />{site.address.district} / {site.address.city}</span> },
-              { icon: <IconClock size={20} />, label: t("visit.hours"), value: t("visit.hoursValue") },
-            ].map((r, i) => (
-              <div key={i} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gold-soft text-gold-ink">{r.icon}</span>
-                <div>
-                  <p className="text-xs font-medium text-muted">{r.label}</p>
-                  <div className="mt-1 font-medium text-fg">{r.value}</div>
-                </div>
-              </div>
-            ))}
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row md:flex-col lg:flex-row">
-              <a href={wa} target="_blank" rel="noopener" className="btn-night flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm">
-                <IconWhatsApp size={18} /> {t("visit.whatsapp")}
-              </a>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapQuery)}`} target="_blank" rel="noopener" className="btn-ghost rounded-full px-6 py-3.5 text-center text-sm font-medium text-fg">
-                {t("visit.directions")}
-              </a>
-            </div>
-          </div>
-          <div data-reveal="scale" className="skeleton relative min-h-[320px] overflow-hidden rounded-[26px] md:col-span-3">
-            <iframe title={t("visit.title")} src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 z-[1] h-full w-full border-0 [filter:grayscale(.35)_contrast(.95)]" />
-          </div>
-        </div>
       </section>
 
       {/* ───────── REVIEWS (empty until real reviews exist) ───────── */}
