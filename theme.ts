@@ -6,16 +6,18 @@
  */
 export const theme = {
   colors: {
-    // Calm, light palette. The names are roles, not literal colours:
-    ink: "#f6f2ec", // page background (soft warm off-white)
-    inkSoft: "#eee8df", // cards / sections
-    ivory: "#2f2a26", // main text (warm charcoal) — also the main button colour
-    ivorySoft: "#fbf9f6", // background behind product photos
-    gold: "#8b7355", // accent (muted bronze, a quieter take on the shop's gold #c99832)
-    goldLight: "#6f5a42", // prices and accent text
-    goldDeep: "#a8916f", // light end of accent gradients (bars, size pill)
-    rose: "#9a7470", // discount badge (dusty rose)
-    muted: "#776e66", // secondary text
+    paper: "#faf7f1", // page background (warm cream)
+    card: "#ffffff", // cards and panels
+    fg: "#1a2238", // main text (deep midnight)
+    well: "#ffffff", // background behind product photos
+    night: "#1a2238", // dark sections, primary buttons
+    nightSoft: "#243052", // lighter shade for dark sections
+    sand: "#f2eadb", // soft alternate section background
+    gold: "#c99832", // the shop's own brand gold (from larozparfum.com)
+    goldInk: "#94701f", // gold for text on light backgrounds (readable)
+    goldSoft: "#f1dfb4", // pale gold: ribbon, tints
+    rose: "#b4655c", // discount badge
+    muted: "#5d6478", // secondary text
   },
   logo: {
     // Full logo image (PNG/SVG/WebP in /public/brand/). Leave "" to use mark + text below.
@@ -30,7 +32,7 @@ export const theme = {
   // Big image in the home page hero (inside the golden arch)
   heroImage: "/hero/hero.webp",
   heroImageSmall: "/hero/hero-700.webp",
-  radius: "18px",
+  radius: "22px",
 } as const;
 
 export type Theme = typeof theme;

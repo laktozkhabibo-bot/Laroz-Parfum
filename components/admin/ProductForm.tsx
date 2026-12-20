@@ -45,7 +45,7 @@ export function emptyProduct(): Product {
   };
 }
 
-const field = "w-full rounded-xl border border-ivory/15 bg-ink px-3.5 py-3 text-ivory placeholder:text-muted/60 focus:border-gold focus:outline-none";
+const field = "w-full rounded-xl border border-fg/15 bg-paper px-3.5 py-3 text-fg placeholder:text-muted/60 focus:border-gold focus:outline-none";
 const label = "mb-1.5 block text-xs tracking-wider text-gold";
 
 export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { initial: Product; isNew: boolean; d: AdminDict; lang: AdminLang; onSave: (p: Product) => void; onCancel: () => void }) {
@@ -106,14 +106,14 @@ export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { ini
     });
   };
 
-  const chip = (on: boolean) => `rounded-full border px-3.5 py-2 text-sm transition-colors ${on ? "border-gold bg-gold text-ink" : "border-ivory/15 text-ivory/80"}`;
+  const chip = (on: boolean) => `rounded-full border px-3.5 py-2 text-sm transition-colors ${on ? "border-night bg-night text-white" : "border-fg/15 text-fg/80"}`;
 
   return (
     <div className="space-y-6">
       {isNew && (
         <div className="flex items-center justify-between rounded-2xl border border-gold/25 bg-gold/[.06] px-4 py-2.5 text-sm">
-          <span className="text-ivory/80">⏱ {d.timer}</span>
-          <span className="font-mono text-lg text-gold-light tabular-nums" dir="ltr">
+          <span className="text-fg/80">⏱ {d.timer}</span>
+          <span className="font-mono text-lg text-gold-ink tabular-nums" dir="ltr">
             {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}
           </span>
         </div>
@@ -135,17 +135,17 @@ export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { ini
         <span className={label}>{d.images}</span>
         <div className="flex flex-wrap gap-2.5">
           {p.images.map((src, i) => (
-            <div key={i} className="group relative h-24 w-24 overflow-hidden rounded-xl bg-ivory-soft ring-1 ring-ivory/10">
+            <div key={i} className="group relative h-24 w-24 overflow-hidden rounded-xl bg-well ring-1 ring-fg/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={thumb(src) || asset(src)} alt="" className="h-full w-full object-cover" />
               {i === 0 ? (
-                <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-center text-[10px] font-semibold text-ink">{d.mainImage}</span>
+                <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-center text-[10px] font-semibold text-night">{d.mainImage}</span>
               ) : (
-                <button onClick={() => set("images", [src, ...p.images.filter((_, j) => j !== i)])} className="absolute inset-x-0 bottom-0 bg-ink/80 py-0.5 text-center text-[10px] text-gold-light">
+                <button onClick={() => set("images", [src, ...p.images.filter((_, j) => j !== i)])} className="absolute inset-x-0 bottom-0 bg-paper/80 py-0.5 text-center text-[10px] text-gold-ink">
                   ★ {d.mainImage}
                 </button>
               )}
-              <button onClick={() => set("images", p.images.filter((_, j) => j !== i))} className="absolute end-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-ink/80 text-xs text-ivory" aria-label={d.del}>
+              <button onClick={() => set("images", p.images.filter((_, j) => j !== i))} className="absolute end-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-paper/80 text-xs text-fg" aria-label={d.del}>
                 ✕
               </button>
             </div>
@@ -218,7 +218,7 @@ export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { ini
           ["is_new", d.isNew],
           ["visible", d.show],
         ] as const).map(([k, l]) => (
-          <label key={k} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-ivory/15 px-3.5 py-3 sm:mt-[22px]">
+          <label key={k} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-fg/15 px-3.5 py-3 sm:mt-[22px]">
             <span className="text-sm">{l}</span>
             <input type="checkbox" checked={p[k]} onChange={(e) => set(k, e.target.checked)} className="h-5 w-5 accent-[var(--c-gold)]" />
           </label>
@@ -226,13 +226,13 @@ export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { ini
       </div>
 
       {/* optional details */}
-      <div className="rounded-2xl border border-ivory/10">
-        <button onClick={() => setMore(!more)} className="flex w-full items-center justify-between px-4 py-3.5 text-sm text-ivory/80">
+      <div className="rounded-2xl border border-fg/10">
+        <button onClick={() => setMore(!more)} className="flex w-full items-center justify-between px-4 py-3.5 text-sm text-fg/80">
           {d.more}
           <span className={`transition-transform ${more ? "rotate-180" : ""}`}>⌄</span>
         </button>
         {more && (
-          <div className="space-y-5 border-t border-ivory/10 p-4">
+          <div className="space-y-5 border-t border-fg/10 p-4">
             <div>
               <span className={label}>{d.description}</span>
               <div className="grid gap-2">
@@ -264,7 +264,7 @@ export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { ini
       </div>
 
       {err && <p className="rounded-xl bg-rose/15 px-4 py-3 text-sm text-rose">{err}</p>}
-      <div className="sticky bottom-0 -mx-5 flex gap-3 border-t border-ivory/10 bg-ink-soft/95 px-5 py-4 backdrop-blur">
+      <div className="sticky bottom-0 -mx-5 flex gap-3 border-t border-fg/10 bg-card/95 px-5 py-4 backdrop-blur">
         <button onClick={save} disabled={busy} className="btn-gold h-12 flex-1 rounded-full font-semibold">
           {d.save}
         </button>

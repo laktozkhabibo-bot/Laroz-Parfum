@@ -21,7 +21,7 @@ export function ProductRail({ kind, limit = 8 }: { kind: RailKind; limit?: numbe
   return (
     <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
       {items.map((p, i) => (
-        <div key={p.id} className="w-[58vw] max-w-[260px] shrink-0 snap-start md:w-auto md:max-w-none">
+        <div key={p.id} className={`w-[58vw] max-w-[260px] shrink-0 snap-start md:w-auto md:max-w-none ${i >= 4 && items.length < 8 ? "md:hidden" : ""}`}>
           <ProductCard product={p} index={i} />
         </div>
       ))}

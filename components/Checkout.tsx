@@ -76,8 +76,8 @@ export function Checkout() {
       </div>
     );
 
-  const field = "h-13 w-full rounded-2xl border bg-ink-soft px-4 py-3.5 text-ivory placeholder:text-muted/70 focus:outline-none focus:border-gold transition-colors";
-  const bc = (k: keyof Form) => (errors[k] ? "border-rose" : "border-ivory/15");
+  const field = "h-13 w-full rounded-2xl border bg-card px-4 py-3.5 text-fg placeholder:text-muted/70 focus:outline-none focus:border-gold transition-colors";
+  const bc = (k: keyof Form) => (errors[k] ? "border-rose" : "border-fg/15");
   const Err = ({ k }: { k: keyof Form }) => (errors[k] ? <p className="mt-1.5 text-xs text-rose">{errors[k]}</p> : null);
 
   return (
@@ -87,12 +87,12 @@ export function Checkout() {
         <fieldset className="space-y-4">
           <legend className="mb-4 text-xs tracking-[0.25em] text-gold">{t("checkout.contact")}</legend>
           <div>
-            <label className="mb-1.5 block text-sm text-ivory/80">{t("checkout.name")}</label>
+            <label className="mb-1.5 block text-sm text-fg/80">{t("checkout.name")}</label>
             <input name="name" value={f.name} onChange={set("name")} autoComplete="name" className={`${field} ${bc("name")}`} />
             <Err k="name" />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm text-ivory/80">{t("checkout.phone")}</label>
+            <label className="mb-1.5 block text-sm text-fg/80">{t("checkout.phone")}</label>
             <input name="phone" value={f.phone} onChange={set("phone")} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder={t("checkout.phoneHint")} className={`${field} ${bc("phone")} text-start`} />
             <Err k="phone" />
           </div>
@@ -102,7 +102,7 @@ export function Checkout() {
           <legend className="mb-4 text-xs tracking-[0.25em] text-gold">{t("checkout.delivery")}</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm text-ivory/80">{t("checkout.province")}</label>
+              <label className="mb-1.5 block text-sm text-fg/80">{t("checkout.province")}</label>
               <select name="province" value={f.province} onChange={(e) => setF({ ...f, province: e.target.value, district: "" })} className={`${field} ${bc("province")}`}>
                 <option value="">{t("checkout.choose")}</option>
                 {PROVINCES.map((p) => (
@@ -114,7 +114,7 @@ export function Checkout() {
               <Err k="province" />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm text-ivory/80">{t("checkout.district")}</label>
+              <label className="mb-1.5 block text-sm text-fg/80">{t("checkout.district")}</label>
               <input name="district" list={f.province === "Şanlıurfa" ? "urfa-districts" : undefined} value={f.district} onChange={set("district")} className={`${field} ${bc("district")}`} />
               <datalist id="urfa-districts">
                 {SANLIURFA_DISTRICTS.map((d) => (
@@ -125,13 +125,13 @@ export function Checkout() {
             </div>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm text-ivory/80">{t("checkout.address")}</label>
+            <label className="mb-1.5 block text-sm text-fg/80">{t("checkout.address")}</label>
             <textarea name="address" value={f.address} onChange={set("address")} rows={3} autoComplete="street-address" className={`${field} ${bc("address")} h-auto`} />
             <Err k="address" />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm text-ivory/80">{t("checkout.notes")}</label>
-            <textarea name="notes" value={f.notes} onChange={set("notes")} rows={2} className={`${field} border-ivory/15 h-auto`} />
+            <label className="mb-1.5 block text-sm text-fg/80">{t("checkout.notes")}</label>
+            <textarea name="notes" value={f.notes} onChange={set("notes")} rows={2} className={`${field} border-fg/15 h-auto`} />
           </div>
         </fieldset>
 
@@ -139,9 +139,9 @@ export function Checkout() {
           <legend className="mb-4 text-xs tracking-[0.25em] text-gold">{t("checkout.payment")}</legend>
           <div className="grid gap-3">
             {(["cod", "bank"] as const).map((pm) => (
-              <label key={pm} className={`relative flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition-colors ${f.payment === pm ? "border-gold bg-gold/[.06]" : "border-ivory/15"}`}>
+              <label key={pm} className={`relative flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition-colors ${f.payment === pm ? "border-gold bg-gold/[.06]" : "border-fg/15"}`}>
                 <input type="radio" name="payment" value={pm} checked={f.payment === pm} onChange={() => setF({ ...f, payment: pm })} className="sr-only" />
-                <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${f.payment === pm ? "border-gold bg-gold text-ink" : "border-ivory/30"}`}>
+                <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${f.payment === pm ? "border-night bg-night text-white" : "border-fg/30"}`}>
                   {f.payment === pm && <IconCheck size={14} />}
                 </span>
                 <span>
@@ -158,15 +158,15 @@ export function Checkout() {
       </div>
 
       <aside className="md:pt-[76px]">
-        <div className="sticky top-24 rounded-3xl border border-gold/20 bg-ink-soft p-5">
+        <div className="sticky top-24 rounded-3xl border border-gold/20 bg-card p-5">
           <h2 className="font-display mb-4 text-2xl">{t("checkout.summary")}</h2>
           <ul className="space-y-3">
             {items.map((i) => (
               <li key={`${i.product_id}-${i.size_ml}`} className="flex items-center gap-3">
                 <span className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumb(i.image)} alt="" width={56} height={56} className="h-14 w-14 rounded-xl bg-ivory-soft object-cover" />
-                  <span className="absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-ink">{i.qty}</span>
+                  <img src={thumb(i.image)} alt="" width={56} height={56} className="h-14 w-14 rounded-xl bg-well object-cover" />
+                  <span className="absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-night">{i.qty}</span>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{loc(i.name, locale)}</span>
@@ -176,19 +176,19 @@ export function Checkout() {
               </li>
             ))}
           </ul>
-          <div className="my-4 h-px bg-ivory/10" />
+          <div className="my-4 h-px bg-fg/10" />
           <dl className="space-y-2 text-sm">
-            <div className="flex justify-between text-ivory/80">
+            <div className="flex justify-between text-fg/80">
               <dt>{t("cart.subtotal")}</dt>
               <dd dir="ltr">{formatPrice(subtotal, locale)}</dd>
             </div>
-            <div className="flex justify-between text-ivory/80">
+            <div className="flex justify-between text-fg/80">
               <dt>{t("cart.shipping")}</dt>
               <dd dir="ltr">{shipping ? formatPrice(shipping, locale) : t("cart.free")}</dd>
             </div>
             <div className="flex justify-between pt-1 text-lg font-semibold">
               <dt>{t("cart.total")}</dt>
-              <dd dir="ltr" className="text-gold-light">{formatPrice(total, locale)}</dd>
+              <dd dir="ltr" className="text-gold-ink">{formatPrice(total, locale)}</dd>
             </div>
           </dl>
           <m.button whileTap={{ scale: 0.97 }} type="submit" disabled={sending} className="btn-gold mt-5 h-14 w-full rounded-full text-base font-semibold disabled:opacity-60">

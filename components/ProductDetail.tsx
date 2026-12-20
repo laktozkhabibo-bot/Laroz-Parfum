@@ -18,13 +18,13 @@ function Meter({ value, label }: { value: number; label: string }) {
   return (
     <div data-reveal>
       <div className="mb-2 flex justify-between text-sm">
-        <span className="text-ivory/80">{label}</span>
+        <span className="text-fg/80">{label}</span>
         <span className="text-gold tabular-nums" dir="ltr">{value}/5</span>
       </div>
       <div className="flex gap-1.5" dir="ltr">
         {[1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-ivory/10">
-            <span style={{ ["--i" as string]: i }} className={`bar-fill block h-full rounded-full ${i <= value ? "bg-gradient-to-r from-gold-deep to-gold-light" : ""}`} />
+          <span key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-fg/10">
+            <span style={{ ["--i" as string]: i }} className={`bar-fill block h-full rounded-full ${i <= value ? "bg-gold" : ""}`} />
           </span>
         ))}
       </div>
@@ -54,7 +54,7 @@ function Pyramid({ notes }: { notes: NonNullable<Product["notes"]> }) {
             <p className="mb-2 text-[11px] tracking-[0.3em] text-gold">{l.label}</p>
             <div className="flex flex-wrap justify-center gap-1.5">
               {l.items.map((n) => (
-                <span key={n} className="rounded-full bg-ink/60 px-3 py-1 text-sm text-ivory/90 ring-1 ring-ivory/10">
+                <span key={n} className="rounded-full bg-paper/60 px-3 py-1 text-sm text-fg/90 ring-1 ring-fg/10">
                   {n}
                 </span>
               ))}
@@ -127,7 +127,7 @@ export function ProductDetail({ product: initial }: { product: Product }) {
         <IconBag size={20} />
         {added ? t("product.added") : t("product.addToCart")}
       </button>
-      <button onClick={whatsapp} className={`btn-ghost flex items-center justify-center gap-2 rounded-full font-semibold text-ivory ${compact ? "h-12 w-12 shrink-0" : "h-14 text-base sm:flex-1"}`} aria-label={t("product.orderWhatsapp")}>
+      <button onClick={whatsapp} className={`btn-ghost flex items-center justify-center gap-2 rounded-full font-semibold text-fg ${compact ? "h-12 w-12 shrink-0" : "h-14 text-base sm:flex-1"}`} aria-label={t("product.orderWhatsapp")}>
         <IconWhatsApp size={compact ? 22 : 20} className="text-[#25D366]" />
         {!compact && t("product.orderWhatsapp")}
       </button>
@@ -139,7 +139,7 @@ export function ProductDetail({ product: initial }: { product: Product }) {
       <div className="grid gap-6 md:grid-cols-2 md:gap-12">
         {/* ── Gallery ── */}
         <div className="md:sticky md:top-24 md:self-start">
-          <div className="relative overflow-hidden bg-ivory-soft md:rounded-[28px]">
+          <div className="relative overflow-hidden bg-well md:rounded-[28px]">
             <div ref={galleryRef} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
               {p.images.map((src, i) => (
                 <div key={src + i} className="w-full shrink-0 snap-center">
@@ -163,7 +163,7 @@ export function ProductDetail({ product: initial }: { product: Product }) {
             {p.images.length > 1 && (
               <div className="absolute inset-x-0 bottom-4 flex justify-center gap-1.5 md:hidden">
                 {p.images.map((_, i) => (
-                  <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-ink" : "w-1.5 bg-ink/30"}`} />
+                  <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-paper" : "w-1.5 bg-paper/30"}`} />
                 ))}
               </div>
             )}
@@ -188,9 +188,9 @@ export function ProductDetail({ product: initial }: { product: Product }) {
                 {t(`categories.${c}`)}
               </Link>
             ))}
-            {p.family && <span className="rounded-full border border-ivory/15 px-3 py-1 text-ivory/70">{t(`families.${p.family}`)}</span>}
+            {p.family && <span className="rounded-full border border-fg/15 px-3 py-1 text-fg/70">{t(`families.${p.family}`)}</span>}
           </nav>
-          <h1 dir="auto" className="font-display text-start text-4xl leading-tight text-ivory md:text-6xl">{name}</h1>
+          <h1 dir="auto" className="font-display text-start text-4xl leading-tight text-fg md:text-6xl">{name}</h1>
           {p.brand && <p className="mt-2 text-sm tracking-wider text-muted">{brandLabel(p.brand, locale)}</p>}
 
           <div className="mt-5">
@@ -199,7 +199,7 @@ export function ProductDetail({ product: initial }: { product: Product }) {
 
           {p.variants.some((x) => x.size_ml > 0) && (
             <div className="mt-7">
-              <p className="mb-3 text-sm text-ivory/70">{t("product.size")}</p>
+              <p className="mb-3 text-sm text-fg/70">{t("product.size")}</p>
               <div className="flex flex-wrap gap-2.5" role="radiogroup" aria-label={t("product.size")}>
                 {p.variants.map((vv, i) => (
                   <button
@@ -207,9 +207,9 @@ export function ProductDetail({ product: initial }: { product: Product }) {
                     role="radio"
                     aria-checked={i === sizeIdx}
                     onClick={() => setSizeIdx(i)}
-                    className={`relative min-w-[86px] rounded-2xl border px-4 py-3 text-center transition-colors ${i === sizeIdx ? "border-gold text-ink" : "border-ivory/15 text-ivory hover:border-gold/50"}`}
+                    className={`relative min-w-[86px] rounded-2xl border px-4 py-3 text-center transition-colors ${i === sizeIdx ? "border-night text-white" : "border-fg/15 text-fg hover:border-gold/50"}`}
                   >
-                    {i === sizeIdx && <m.span layoutId="size-pill" className="absolute inset-0 rounded-2xl bg-gradient-to-br from-gold-light to-gold" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
+                    {i === sizeIdx && <m.span layoutId="size-pill" className="absolute inset-0 rounded-2xl bg-night" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
                     <span className="relative block text-base font-semibold" dir="ltr">
                       {vv.size_ml} ml
                     </span>
@@ -226,20 +226,20 @@ export function ProductDetail({ product: initial }: { product: Product }) {
           {desc && (
             <section className="mt-10">
               <h2 className="mb-3 text-xs tracking-[0.3em] text-gold">{t("product.description")}</h2>
-              <p dir="auto" className="text-start leading-8 whitespace-pre-line text-ivory/80">{desc}</p>
+              <p dir="auto" className="text-start leading-8 whitespace-pre-line text-fg/80">{desc}</p>
             </section>
           )}
 
           {(p.longevity || p.sillage || p.occasions.length > 0) && (
-            <section className="mt-10 grid gap-6 rounded-3xl border border-ivory/10 bg-ink-soft p-5 md:p-6">
+            <section className="mt-10 grid gap-6 rounded-3xl border border-fg/10 bg-card p-5 md:p-6">
               {p.longevity ? <Meter value={p.longevity} label={t("product.longevity")} /> : null}
               {p.sillage ? <Meter value={p.sillage} label={t("product.sillage")} /> : null}
               {p.occasions.length > 0 && (
                 <div>
-                  <p className="mb-2 text-sm text-ivory/80">{t("product.occasion")}</p>
+                  <p className="mb-2 text-sm text-fg/80">{t("product.occasion")}</p>
                   <div className="flex flex-wrap gap-2">
                     {p.occasions.map((o) => (
-                      <span key={o} className="rounded-full bg-gold/10 px-3.5 py-1.5 text-sm text-gold-light ring-1 ring-gold/25">
+                      <span key={o} className="rounded-full bg-gold/10 px-3.5 py-1.5 text-sm text-gold-ink ring-1 ring-gold/25">
                         {t(`product.${o}`)}
                       </span>
                     ))}
@@ -266,11 +266,11 @@ export function ProductDetail({ product: initial }: { product: Product }) {
 
       {/* sticky buy bar (mobile) */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 border-t border-gold/20 bg-ink/90 px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition-transform duration-300 md:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-gold/20 bg-paper/90 px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition-transform duration-300 md:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
       >
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm text-ivory/80">
+            <p className="truncate text-sm text-fg/80">
               {name}
               {v && v.size_ml > 0 ? <> · <span dir="ltr">{sizeLabel(v.size_ml)}</span></> : null}
             </p>

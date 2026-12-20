@@ -1,6 +1,6 @@
 import { theme } from "@/theme";
 
-export const themeCss = `:root{--c-ink:${theme.colors.ink};--c-ink-soft:${theme.colors.inkSoft};--c-ivory:${theme.colors.ivory};--c-ivory-soft:${theme.colors.ivorySoft};--c-gold:${theme.colors.gold};--c-gold-light:${theme.colors.goldLight};--c-gold-deep:${theme.colors.goldDeep};--c-rose:${theme.colors.rose};--c-muted:${theme.colors.muted};--radius:${theme.radius}}`;
+export const themeCss = `:root{${Object.entries(theme.colors).map(([k, v]) => `--c-${k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}:${v}`).join(";")};--radius:${theme.radius}}`;
 
 /**
  * Runs before first paint, without waiting for React:

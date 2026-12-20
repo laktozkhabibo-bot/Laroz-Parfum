@@ -14,7 +14,7 @@ type Sort = "new" | "asc" | "desc";
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} aria-pressed={on} className={`rounded-full border px-3.5 py-2 text-sm transition-colors ${on ? "border-gold bg-gold text-ink" : "border-ivory/15 text-ivory/80 hover:border-gold/50"}`}>
+    <button onClick={onClick} aria-pressed={on} className={`rounded-full border px-3.5 py-2 text-sm transition-colors ${on ? "border-night bg-night text-white" : "border-fg/15 text-fg/80 hover:border-gold/50"}`}>
       {children}
     </button>
   );
@@ -116,12 +116,12 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
       <div>
         <div className="mb-3 flex items-center justify-between">
           <p className="text-xs tracking-[0.25em] text-gold">{t("shop.price")}</p>
-          <p className="text-sm text-ivory/80 tabular-nums" dir="ltr">
+          <p className="text-sm text-fg/80 tabular-nums" dir="ltr">
             {formatPrice(lo, locale)} – {formatPrice(hi, locale)}
           </p>
         </div>
         <div className="range2 relative h-8" dir="ltr">
-          <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-ivory/10" />
+          <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-fg/10" />
           <div
             className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-gold"
             style={{ left: `${((lo - bounds.lo) / (bounds.hi - bounds.lo)) * 100}%`, right: `${100 - ((hi - bounds.lo) / (bounds.hi - bounds.lo)) * 100}%` }}
@@ -176,7 +176,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
       </div>
 
       {/* search + sort bar */}
-      <div className="sticky top-16 z-20 -mx-5 mb-6 flex gap-2 bg-ink/85 px-5 py-3 backdrop-blur-xl md:static md:mx-0 md:bg-transparent md:px-0 md:backdrop-blur-none">
+      <div className="sticky top-16 z-20 -mx-5 mb-6 flex gap-2 bg-paper/85 px-5 py-3 backdrop-blur-xl md:static md:mx-0 md:bg-transparent md:px-0 md:backdrop-blur-none">
         <label className="relative min-w-0 flex-1">
           <IconSearch size={18} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
           <input
@@ -185,19 +185,19 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
             onChange={(e) => setQ(e.target.value)}
             placeholder={t("shop.search")}
             type="search"
-            className="h-12 w-full rounded-full border border-ivory/15 bg-ink-soft ps-11 pe-4 text-ivory placeholder:text-muted focus:border-gold focus:outline-none"
+            className="h-12 w-full rounded-full border border-fg/15 bg-card ps-11 pe-4 text-fg placeholder:text-muted focus:border-gold focus:outline-none"
           />
         </label>
-        <button onClick={() => setSheet(true)} className="relative flex h-12 items-center gap-2 rounded-full border border-ivory/15 px-4 text-sm md:hidden">
+        <button onClick={() => setSheet(true)} className="relative flex h-12 items-center gap-2 rounded-full border border-fg/15 px-4 text-sm md:hidden">
           <IconFilter size={18} />
           {t("shop.filters")}
-          {activeCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-ink">{activeCount}</span>}
+          {activeCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-night">{activeCount}</span>}
         </button>
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
           aria-label={t("shop.sort")}
-          className="hidden h-12 rounded-full border border-ivory/15 bg-ink-soft px-4 text-sm text-ivory focus:border-gold focus:outline-none md:block"
+          className="hidden h-12 rounded-full border border-fg/15 bg-card px-4 text-sm text-fg focus:border-gold focus:outline-none md:block"
         >
           <option value="new">{t("shop.newest")}</option>
           <option value="asc">{t("shop.priceAsc")}</option>
@@ -211,7 +211,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
         </aside>
         <div>
           {results.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-ivory/15 py-20 text-center">
+            <div className="rounded-3xl border border-dashed border-fg/15 py-20 text-center">
               <p className="font-display text-2xl">{t("shop.empty")}</p>
               <p className="mt-2 text-sm text-muted">{t("shop.emptySub")}</p>
               {activeCount + (q ? 1 : 0) > 0 && (
@@ -246,7 +246,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
           <m.div className="fixed inset-0 z-50 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="absolute inset-0 bg-black/25" onClick={() => setSheet(false)} />
             <m.div
-              className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[28px] bg-ink-soft px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+              className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[28px] bg-card px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
@@ -256,10 +256,10 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
               dragElastic={{ top: 0, bottom: 0.6 }}
               onDragEnd={(_, info) => info.offset.y > 120 && setSheet(false)}
             >
-              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-ivory/20" />
+              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-fg/20" />
               <div className="mb-6 flex items-center justify-between">
                 <h2 className="font-display text-2xl">{t("shop.filters")}</h2>
-                <button onClick={() => setSheet(false)} className="grid h-10 w-10 place-items-center rounded-full bg-ivory/5" aria-label={t("common.close")}>
+                <button onClick={() => setSheet(false)} className="grid h-10 w-10 place-items-center rounded-full bg-fg/5" aria-label={t("common.close")}>
                   <IconClose size={18} />
                 </button>
               </div>

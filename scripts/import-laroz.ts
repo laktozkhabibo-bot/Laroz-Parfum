@@ -23,7 +23,7 @@ import { execFileSync } from "node:child_process";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { chromium } = require("playwright");
 import type { CategorySlug, Product } from "../lib/types";
-import { writeSquareWebp } from "./lib-images";
+import { writeSquareWebp, writeCategoryImage, writeScene, SCENES } from "./lib-images";
 import { writeProductsFile } from "./placeholder-data";
 
 const SITE = "https://larozparfum.com";
@@ -212,9 +212,12 @@ async function main() {
   fs.mkdirSync("public/categories", { recursive: true });
   for (const c of flat) {
     const slug = CATEGORY_MAP[c.id];
-    if (!slug || !c.icon) continue;
+    if ((!slug && !SCENES[c.id]) || !c.icon) continue;
     try {
-      await sharp(await download(c.icon)).flatten({ background: "#ffffff" }).resize(300, 300, { fit: "contain", background: "#ffffff" }).webp({ quality: 82 }).toFile(`public/categories/${slug}.webp`);
+      // "…250x250.webp" is a thumbnail; the same name without the suffix is the original
+      const full = await download(c.icon.replace(/\d+x\d+(\.\w+)$/, "$1")).catch(() => download(c.icon!));
+      if (slug) await writeCategoryImage(full, slug);
+      if (SCENES[c.id]) await writeScene(full, SCENES[c.id]);
     } catch (e) {
       console.warn("  ! category icon failed", c.icon, (e as Error).message);
     }

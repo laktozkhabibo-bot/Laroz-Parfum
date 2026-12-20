@@ -40,22 +40,22 @@ export function CartDrawer() {
           <m.aside
             role="dialog"
             aria-label={t("cart.title")}
-            className="absolute inset-y-0 end-0 flex w-full max-w-md flex-col bg-ink-soft shadow-2xl"
+            className="absolute inset-y-0 end-0 flex w-full max-w-md flex-col bg-card shadow-2xl"
             initial={{ x: rtl ? "-100%" : "100%" }}
             animate={{ x: 0 }}
             exit={{ x: rtl ? "-100%" : "100%" }}
             transition={{ type: "spring", stiffness: 380, damping: 40 }}
           >
-            <div className="flex items-center justify-between border-b border-ivory/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-fg/10 px-5 py-4">
               <h2 className="font-display text-2xl">{t("cart.title")}</h2>
-              <button onClick={() => drawer.close()} className="grid h-11 w-11 place-items-center rounded-full hover:bg-ivory/5" aria-label={t("common.close")}>
+              <button onClick={() => drawer.close()} className="grid h-11 w-11 place-items-center rounded-full hover:bg-fg/5" aria-label={t("common.close")}>
                 <IconClose />
               </button>
             </div>
 
             {items.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-                <div className="grid h-20 w-20 place-items-center rounded-full bg-ivory/5 text-gold">
+                <div className="grid h-20 w-20 place-items-center rounded-full bg-fg/5 text-gold">
                   <IconBag size={34} />
                 </div>
                 <p className="font-display text-2xl">{t("cart.empty")}</p>
@@ -66,10 +66,10 @@ export function CartDrawer() {
               </div>
             ) : (
               <>
-                <div className="border-b border-ivory/10 px-5 py-3">
-                  <p className="text-xs text-ivory/80">{left > 0 ? t("cart.freeLeft", { amount: formatPrice(left, locale) }) : t("cart.freeReached")}</p>
-                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-ivory/10">
-                    <div className="h-full origin-[left] rounded-full bg-gradient-to-r from-gold-deep to-gold-light transition-transform duration-500 rtl:origin-[right]" style={{ transform: `scaleX(${progress})` }} />
+                <div className="border-b border-fg/10 px-5 py-3">
+                  <p className="text-xs text-fg/80">{left > 0 ? t("cart.freeLeft", { amount: formatPrice(left, locale) }) : t("cart.freeReached")}</p>
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-fg/10">
+                    <div className="h-full origin-[left] rounded-full bg-gold transition-transform duration-500 rtl:origin-[right]" style={{ transform: `scaleX(${progress})` }} />
                   </div>
                 </div>
                 <ul className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
@@ -82,10 +82,10 @@ export function CartDrawer() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: rtl ? -40 : 40 }}
                         transition={{ duration: 0.25 }}
-                        className="flex gap-3 rounded-2xl bg-ink/50 p-2.5"
+                        className="flex gap-3 rounded-2xl bg-paper/50 p-2.5"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={thumb(i.image) || asset(i.image)} alt="" width={80} height={80} className="h-20 w-20 rounded-xl bg-ivory-soft object-cover" />
+                        <img src={thumb(i.image) || asset(i.image)} alt="" width={80} height={80} className="h-20 w-20 rounded-xl bg-well object-cover" />
                         <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -97,7 +97,7 @@ export function CartDrawer() {
                             </button>
                           </div>
                           <div className="mt-auto flex items-center justify-between">
-                            <div className="flex items-center rounded-full border border-ivory/15">
+                            <div className="flex items-center rounded-full border border-fg/15">
                               <button onClick={() => cart.setQty(i.product_id, i.size_ml, i.qty - 1)} className="grid h-8 w-8 place-items-center" aria-label="-">
                                 <IconMinus size={15} />
                               </button>
@@ -113,18 +113,18 @@ export function CartDrawer() {
                     ))}
                   </AnimatePresence>
                 </ul>
-                <div className="space-y-2 border-t border-ivory/10 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm">
-                  <div className="flex justify-between text-ivory/80">
+                <div className="space-y-2 border-t border-fg/10 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm">
+                  <div className="flex justify-between text-fg/80">
                     <span>{t("cart.subtotal")}</span>
                     <span dir="ltr">{formatPrice(subtotal, locale)}</span>
                   </div>
-                  <div className="flex justify-between text-ivory/80">
+                  <div className="flex justify-between text-fg/80">
                     <span>{t("cart.shipping")}</span>
                     <span dir="ltr">{shipping ? formatPrice(shipping, locale) : t("cart.free")}</span>
                   </div>
                   <div className="flex justify-between pt-1 text-base font-semibold">
                     <span>{t("cart.total")}</span>
-                    <span dir="ltr" className="text-gold-light">{formatPrice(total, locale)}</span>
+                    <span dir="ltr" className="text-gold-ink">{formatPrice(total, locale)}</span>
                   </div>
                   <Link href={`/${locale}/checkout/`} onClick={() => drawer.close()} className="btn-gold mt-3 flex h-13 items-center justify-center rounded-full py-3.5 text-base font-semibold">
                     {t("cart.checkout")}

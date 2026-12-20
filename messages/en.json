@@ -23,7 +23,7 @@
     "Free shipping on orders over {amount}",
     "Cash on delivery across Türkiye",
     "Order in one minute on WhatsApp",
-    "Authentic, long-lasting scents"
+    "A selection from Arabian and international houses"
   ],
   "hero": {
     "eyebrow": "A perfume house in Şanlıurfa",
@@ -185,5 +185,27 @@
     "notFound": "Page not found",
     "backHome": "Back to home",
     "ml": "ml"
+  },
+  "home": {
+    "discover": "Discover",
+    "world": "World of perfume",
+    "trust": "Shipping to all 81 provinces · Cash on delivery",
+    "aboutEyebrow": "Why Laroz",
+    "aboutTitle": "Your favourite scent, in a few simple steps",
+    "aboutText": "We pick from well-known Arabian and international perfume houses, ship to every province in Türkiye, and you pay on delivery.",
+    "brandsTitle": "Selected perfume houses",
+    "brandsMore": "and more",
+    "statPerfumes": "Perfumes in store",
+    "statBrands": "Perfume houses",
+    "statProvinces": "Provinces we ship to",
+    "statCategories": "Categories",
+    "ctaTitle": "Your next scent is waiting",
+    "ctaText": "Browse the shop or message us on WhatsApp and we'll help you choose.",
+    "categoriesSub": "Pick the collection that suits your taste",
+    "explore": "Explore",
+    "toTop": "Back to top",
+    "helpTitle": "Need help choosing?",
+    "helpText": "Message us and we'll suggest the right scent.",
+    "storeTitle": "Our store"
   }
 }

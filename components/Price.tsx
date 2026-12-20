@@ -6,7 +6,7 @@ import { useI18n } from "./I18nProvider";
 export function Price({ price, compare, size = "md", animate = false }: { price: number; compare?: number | null; size?: "sm" | "md" | "lg"; animate?: boolean }) {
   const { locale } = useI18n();
   const cls = { sm: "text-[15px]", md: "text-lg", lg: "text-3xl md:text-4xl" }[size];
-  const main = <span className={`font-semibold text-gold-light tabular-nums ${cls}`}>{formatPrice(price, locale)}</span>;
+  const main = <span className={`font-bold text-fg tabular-nums ${cls}`}>{formatPrice(price, locale)}</span>;
   return (
     <span className="inline-flex items-baseline gap-2" dir="ltr">
       {animate ? (

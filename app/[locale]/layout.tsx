@@ -13,6 +13,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { CartDrawer } from "@/components/CartDrawer";
+import { BackToTop } from "@/components/BackToTop";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 export const dynamicParams = false;
@@ -20,7 +21,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = { themeColor: theme.colors.ink, width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: theme.colors.night, width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -58,6 +59,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Footer locale={locale} />
             <CartDrawer />
             <WhatsAppFab />
+            <BackToTop />
           </MotionProvider>
         </I18nProvider>
       </body>

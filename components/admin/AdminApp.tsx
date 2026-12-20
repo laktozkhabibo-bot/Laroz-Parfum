@@ -41,9 +41,9 @@ export function AdminApp() {
   }, [lang]);
 
   const langSwitch = (
-    <div className="flex rounded-full border border-ivory/15 p-0.5 text-xs">
+    <div className="flex rounded-full border border-fg/15 p-0.5 text-xs">
       {(["ar", "tr", "en"] as const).map((l) => (
-        <button key={l} onClick={() => setLang(l)} className={`rounded-full px-2.5 py-1.5 ${l === lang ? "bg-gold text-ink" : "text-ivory/70"}`}>
+        <button key={l} onClick={() => setLang(l)} className={`rounded-full px-2.5 py-1.5 ${l === lang ? "bg-night text-white" : "text-fg/70"}`}>
           {{ ar: "ع", tr: "TR", en: "EN" }[l]}
         </button>
       ))}
@@ -62,7 +62,7 @@ export function AdminApp() {
               setAuthed(true);
             } else setPwErr(true);
           }}
-          className="enter w-full max-w-sm rounded-3xl border border-gold/20 bg-ink-soft p-7 shadow-2xl"
+          className="enter w-full max-w-sm rounded-3xl border border-gold/20 bg-card p-7 shadow-2xl"
         >
           <div className="mb-6 flex items-center justify-between">
             <Logo />
@@ -78,7 +78,7 @@ export function AdminApp() {
               setPw(e.target.value);
               setPwErr(false);
             }}
-            className={`w-full rounded-xl border bg-ink px-4 py-3.5 text-ivory focus:border-gold focus:outline-none ${pwErr ? "border-rose" : "border-ivory/15"}`}
+            className={`w-full rounded-xl border bg-paper px-4 py-3.5 text-fg focus:border-gold focus:outline-none ${pwErr ? "border-rose" : "border-fg/15"}`}
             dir="ltr"
           />
           {pwErr && <p className="mt-2 text-sm text-rose">{d.wrong}</p>}
@@ -143,16 +143,16 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
 
   return (
     <div className="min-h-dvh pb-24">
-      <header className="sticky top-0 z-30 border-b border-ivory/10 bg-ink/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-fg/10 bg-paper/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <Logo compact />
           <span className="hidden text-sm text-muted sm:inline">/ {d.title}</span>
           <div className="ms-auto flex items-center gap-2">
             {langSwitch}
-            <Link href={`/${lang}/`} className="hidden rounded-full border border-ivory/15 px-3 py-1.5 text-xs sm:block">
+            <Link href={`/${lang}/`} className="hidden rounded-full border border-fg/15 px-3 py-1.5 text-xs sm:block">
               {d.viewStore}
             </Link>
-            <button onClick={onLogout} className="rounded-full px-3 py-1.5 text-xs text-muted hover:text-ivory">
+            <button onClick={onLogout} className="rounded-full px-3 py-1.5 text-xs text-muted hover:text-fg">
               {d.logout}
             </button>
           </div>
@@ -168,9 +168,9 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
             { k: d.statTop, v: stats.top ? loc(stats.top.name, lang) : "—", small: true },
             { k: d.statProducts, v: String(stats.live) },
           ].map((s, i) => (
-            <div key={i} className="enter rounded-2xl border border-gold/15 bg-gradient-to-br from-ink-soft to-ink p-4" style={{ ["--d" as string]: i }}>
+            <div key={i} className="enter rounded-2xl border border-fg/[.06] bg-card p-4" style={{ ["--d" as string]: i }}>
               <p className="text-xs text-muted">{s.k}</p>
-              <p className={`mt-1.5 font-semibold text-gold-light ${s.small ? "truncate text-lg" : "text-2xl tabular-nums"}`} dir="auto">
+              <p className={`mt-1.5 font-semibold text-gold-ink ${s.small ? "truncate text-lg" : "text-2xl tabular-nums"}`} dir="auto">
                 {s.v}
               </p>
             </div>
@@ -178,10 +178,10 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
         </div>
 
         {/* tabs */}
-        <div className="mt-6 flex gap-1 rounded-full border border-ivory/10 bg-ink-soft p-1">
+        <div className="mt-6 flex gap-1 rounded-full border border-fg/10 bg-card p-1">
           {(["products", "orders", "discounts"] as const).map((k) => (
-            <button key={k} onClick={() => setTab(k)} className={`relative flex-1 rounded-full py-2.5 text-sm ${tab === k ? "text-ink" : "text-ivory/70"}`}>
-              {tab === k && <m.span layoutId="admin-tab" className="absolute inset-0 rounded-full bg-gold" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+            <button key={k} onClick={() => setTab(k)} className={`relative flex-1 rounded-full py-2.5 text-sm ${tab === k ? "text-white" : "text-fg/70"}`}>
+              {tab === k && <m.span layoutId="admin-tab" className="absolute inset-0 rounded-full bg-night" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
               <span className="relative">{d[k]}</span>
             </button>
           ))}
@@ -190,37 +190,37 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
         {tab === "products" && (
           <section className="mt-5">
             <div className="flex gap-2">
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className="h-12 min-w-0 flex-1 rounded-full border border-ivory/15 bg-ink-soft px-5 focus:border-gold focus:outline-none" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className="h-12 min-w-0 flex-1 rounded-full border border-fg/15 bg-card px-5 focus:border-gold focus:outline-none" />
               <button onClick={() => setEditing({ p: emptyProduct(), isNew: true })} className="btn-gold h-12 rounded-full px-5 text-sm font-semibold whitespace-nowrap">
                 + {d.add}
               </button>
             </div>
-            <ul className="mt-4 divide-y divide-ivory/5 overflow-hidden rounded-2xl border border-ivory/10 bg-ink-soft">
+            <ul className="mt-4 divide-y divide-fg/5 overflow-hidden rounded-2xl border border-fg/10 bg-card">
               {filtered.map((p) => {
                 const { price } = minPrice(p);
                 return (
                   <li key={p.id} className={`flex items-center gap-3 p-3 ${p.visible ? "" : "opacity-50"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={thumb(p.images[0]) || asset(p.images[0])} alt="" className="h-14 w-14 shrink-0 rounded-xl bg-ivory-soft object-cover" />
+                    <img src={thumb(p.images[0]) || asset(p.images[0])} alt="" className="h-14 w-14 shrink-0 rounded-xl bg-well object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-medium">{loc(p.name, lang)}</p>
                       <p className="truncate text-xs text-muted">
                         {p.categories.map((c) => msgs.categories[c]).join(" · ")} · <span dir="ltr">{p.variants.filter((v) => v.size_ml > 0).map((v) => `${v.size_ml}ml`).join("/")}</span>
                       </p>
-                      <p className="text-sm text-gold-light" dir="ltr" style={{ textAlign: "start" }}>
+                      <p className="text-sm text-gold-ink" dir="ltr" style={{ textAlign: "start" }}>
                         {formatPrice(price, lang)}
                         {p.discount_percent ? <span className="ms-2 rounded-full bg-rose/20 px-1.5 text-[11px] text-rose">-{p.discount_percent}%</span> : null}
                       </p>
                     </div>
                     <button
                       onClick={() => persist(products.map((x) => (x.id === p.id ? { ...x, visible: !x.visible } : x)))}
-                      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${p.visible ? "bg-gold" : "bg-ivory/15"}`}
+                      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${p.visible ? "bg-gold" : "bg-fg/15"}`}
                       aria-label={p.visible ? d.visible : d.hidden}
                       title={p.visible ? d.visible : d.hidden}
                     >
                       <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${p.visible ? "start-[22px]" : "start-0.5"}`} />
                     </button>
-                    <button onClick={() => setEditing({ p, isNew: false })} className="rounded-full border border-ivory/15 px-3 py-1.5 text-xs hover:border-gold">
+                    <button onClick={() => setEditing({ p, isNew: false })} className="rounded-full border border-fg/15 px-3 py-1.5 text-xs hover:border-gold">
                       {d.edit}
                     </button>
                     <button onClick={() => confirm(d.confirmDel) && persist(products.filter((x) => x.id !== p.id))} className="hidden px-1 text-xs text-muted hover:text-rose sm:block">
@@ -237,12 +237,12 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
           <section className="mt-5 space-y-3">
             {orders.length === 0 && <p className="py-10 text-center text-muted">{d.noOrders}</p>}
             {orders.map((o) => (
-              <details key={o.id} className="group overflow-hidden rounded-2xl border border-ivory/10 bg-ink-soft">
+              <details key={o.id} className="group overflow-hidden rounded-2xl border border-fg/10 bg-card">
                 <summary className="flex cursor-pointer list-none items-center gap-3 p-4">
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 font-mono text-sm text-gold-light" dir="ltr" style={{ justifyContent: "flex-end", flexDirection: lang === "ar" ? "row-reverse" : "row" }}>
+                    <p className="flex items-center gap-2 font-mono text-sm text-gold-ink" dir="ltr" style={{ justifyContent: "flex-end", flexDirection: lang === "ar" ? "row-reverse" : "row" }}>
                       {o.id}
-                      {o.demo && <span className="rounded bg-ivory/10 px-1.5 font-sans text-[10px] text-muted">{d.demo}</span>}
+                      {o.demo && <span className="rounded bg-fg/10 px-1.5 font-sans text-[10px] text-muted">{d.demo}</span>}
                     </p>
                     <p className="truncate text-sm">{o.customer_name}</p>
                     <p className="text-xs text-muted">
@@ -258,19 +258,19 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
                       className={`rounded-full px-3 py-1.5 text-xs ring-1 focus:outline-none ${statusColor[o.status]}`}
                     >
                       {STATUSES.map((s) => (
-                        <option key={s} value={s} className="bg-ink text-ivory">
+                        <option key={s} value={s} className="bg-paper text-fg">
                           {d[s]}
                         </option>
                       ))}
                     </select>
                   </div>
                 </summary>
-                <div className="space-y-3 border-t border-ivory/10 p-4 text-sm">
+                <div className="space-y-3 border-t border-fg/10 p-4 text-sm">
                   <ul className="space-y-2">
                     {o.items.map((i) => (
                       <li key={i.product_id + i.size_ml} className="flex items-center gap-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={thumb(i.image) || asset(i.image)} alt="" className="h-10 w-10 rounded-lg bg-ivory-soft object-cover" />
+                        <img src={thumb(i.image) || asset(i.image)} alt="" className="h-10 w-10 rounded-lg bg-well object-cover" />
                         <span className="flex-1">
                           {loc(i.name, lang)} <span className="text-muted" dir="ltr">· {i.size_ml > 0 ? `${i.size_ml}ml ` : ""}× {i.qty}</span>
                         </span>
@@ -279,10 +279,10 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
                     ))}
                   </ul>
                   <p className="text-muted">
-                    {d.address}: <span className="text-ivory/80">{[o.address, o.district, o.province].filter((x) => x && x !== "—").join(", ") || "—"}</span>
+                    {d.address}: <span className="text-fg/80">{[o.address, o.district, o.province].filter((x) => x && x !== "—").join(", ") || "—"}</span>
                   </p>
                   <p className="text-muted">
-                    {d.payment}: <span className="text-ivory/80">{d[o.payment]}</span> · <span dir="ltr">{o.phone}</span>
+                    {d.payment}: <span className="text-fg/80">{d[o.payment]}</span> · <span dir="ltr">{o.phone}</span>
                   </p>
                   {o.notes && <p className="text-muted">“{o.notes}”</p>}
                 </div>
@@ -316,7 +316,7 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
           <m.div className="fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="absolute inset-0 bg-black/30" onClick={() => setEditing(null)} />
             <m.div
-              className="absolute inset-x-0 bottom-0 max-h-[94dvh] overflow-y-auto rounded-t-[28px] bg-ink-soft px-5 pt-5 md:inset-x-auto md:start-1/2 md:top-1/2 md:bottom-auto md:w-[720px] md:max-h-[88dvh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:rtl:translate-x-1/2"
+              className="absolute inset-x-0 bottom-0 max-h-[94dvh] overflow-y-auto rounded-t-[28px] bg-card px-5 pt-5 md:inset-x-auto md:start-1/2 md:top-1/2 md:bottom-auto md:w-[720px] md:max-h-[88dvh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:rtl:translate-x-1/2"
               initial={{ y: 60, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 60, opacity: 0 }}
@@ -348,7 +348,7 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
-            className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-gold/30 bg-ink-soft px-5 py-4 shadow-2xl"
+            className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-gold/30 bg-card px-5 py-4 shadow-2xl"
           >
             <span>{toast.text}</span>
             {toast.href && (
@@ -374,9 +374,9 @@ function Discounts({ products, lang, onSave }: { products: Product[]; lang: Admi
   return (
     <section className="mt-5">
       <p className="mb-3 text-sm text-muted">{d.discountTitle}</p>
-      <div className="sticky top-16 z-10 -mx-4 mb-3 flex flex-wrap items-center gap-2 bg-ink/90 px-4 py-3 backdrop-blur">
+      <div className="sticky top-16 z-10 -mx-4 mb-3 flex flex-wrap items-center gap-2 bg-paper/90 px-4 py-3 backdrop-blur">
         {[10, 15, 20, 25, 30, 40].map((n) => (
-          <button key={n} onClick={() => setPct(n)} className={`rounded-full border px-3 py-1.5 text-sm ${pct === n ? "border-gold bg-gold text-ink" : "border-ivory/15"}`} dir="ltr">
+          <button key={n} onClick={() => setPct(n)} className={`rounded-full border px-3 py-1.5 text-sm ${pct === n ? "border-night bg-night text-white" : "border-fg/15"}`} dir="ltr">
             {n}%
           </button>
         ))}
@@ -387,7 +387,7 @@ function Discounts({ products, lang, onSave }: { products: Product[]; lang: Admi
           {d.removeDiscount}
         </button>
       </div>
-      <ul className="divide-y divide-ivory/5 overflow-hidden rounded-2xl border border-ivory/10 bg-ink-soft">
+      <ul className="divide-y divide-fg/5 overflow-hidden rounded-2xl border border-fg/10 bg-card">
         <li className="flex items-center gap-3 px-3 py-2 text-xs text-muted">
           <input type="checkbox" checked={sel.length === products.length} onChange={(e) => setSel(e.target.checked ? products.map((p) => p.id) : [])} className="h-5 w-5 accent-[var(--c-gold)]" />
           {d.all}
@@ -399,11 +399,11 @@ function Discounts({ products, lang, onSave }: { products: Product[]; lang: Admi
               <label className="flex cursor-pointer items-center gap-3 p-3">
                 <input type="checkbox" checked={sel.includes(p.id)} onChange={() => setSel(sel.includes(p.id) ? sel.filter((x) => x !== p.id) : [...sel, p.id])} className="h-5 w-5 accent-[var(--c-gold)]" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb(p.images[0]) || asset(p.images[0])} alt="" className="h-11 w-11 rounded-lg bg-ivory-soft object-cover" />
+                <img src={thumb(p.images[0]) || asset(p.images[0])} alt="" className="h-11 w-11 rounded-lg bg-well object-cover" />
                 <span className="min-w-0 flex-1 truncate">{loc(p.name, lang)}</span>
                 <span className="text-end text-sm" dir="ltr">
                   {compare ? <s className="me-1.5 text-xs text-muted">{formatPrice(compare, lang)}</s> : null}
-                  <span className="text-gold-light">{formatPrice(price, lang)}</span>
+                  <span className="text-gold-ink">{formatPrice(price, lang)}</span>
                 </span>
                 {p.discount_percent ? <span className="rounded-full bg-rose/20 px-2 py-0.5 text-xs text-rose" dir="ltr">-{p.discount_percent}%</span> : <span className="w-12" />}
               </label>

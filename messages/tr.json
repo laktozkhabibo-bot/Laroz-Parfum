@@ -23,7 +23,7 @@
     "{amount} üzeri siparişlerde ücretsiz kargo",
     "Tüm Türkiye'de kapıda ödeme",
     "WhatsApp ile 1 dakikada sipariş",
-    "Kalıcılığı yüksek orijinal kokular"
+    "Arap ve dünya parfüm evlerinden seçkiler"
   ],
   "hero": {
     "eyebrow": "Şanlıurfa'nın parfüm evi",
@@ -185,5 +185,27 @@
     "notFound": "Sayfa bulunamadı",
     "backHome": "Ana Sayfaya Dön",
     "ml": "ml"
+  },
+  "home": {
+    "discover": "Keşfet",
+    "world": "Parfüm Dünyası",
+    "trust": "81 ile kargo · Kapıda ödeme",
+    "aboutEyebrow": "Neden Laroz",
+    "aboutTitle": "Sevdiğiniz koku… birkaç adımda",
+    "aboutText": "Tanınmış Arap ve dünya parfüm evlerinden sizin için seçiyor, siparişinizi Türkiye'nin her iline gönderiyoruz; ödemeyi kapıda yaparsınız.",
+    "brandsTitle": "Seçkin parfüm evleri",
+    "brandsMore": "ve daha fazlası",
+    "statPerfumes": "Mağazadaki parfüm",
+    "statBrands": "Parfüm evi",
+    "statProvinces": "Kargo gönderdiğimiz il",
+    "statCategories": "Kategori",
+    "ctaTitle": "Sıradaki kokunuz sizi bekliyor",
+    "ctaText": "Mağazaya göz atın ya da WhatsApp'tan yazın, seçiminizde yardımcı olalım.",
+    "categoriesSub": "Zevkinize uygun kategoriyi seçin",
+    "explore": "Keşfet",
+    "toTop": "Yukarı",
+    "helpTitle": "Seçim için yardım mı lazım?",
+    "helpText": "Bize yazın, size uygun kokuyu önerelim.",
+    "storeTitle": "Mağazamız"
   }
 }
