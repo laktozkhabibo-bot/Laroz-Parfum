@@ -24,9 +24,8 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener"
       aria-label="WhatsApp"
-      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,.6)] transition-[opacity,transform] duration-300 active:scale-95 ${show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(60,45,30,.45)] transition-[opacity,transform] duration-300 active:scale-95 ${show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
     >
-      <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-20 [animation-duration:2.6s]" />
       <IconWhatsApp size={28} />
     </a>
   );

@@ -244,7 +244,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
       <AnimatePresence>
         {sheet && (
           <m.div className="fixed inset-0 z-50 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/60" onClick={() => setSheet(false)} />
+            <div className="absolute inset-0 bg-black/25" onClick={() => setSheet(false)} />
             <m.div
               className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[28px] bg-ink-soft px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
               initial={{ y: "100%" }}

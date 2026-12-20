@@ -19,11 +19,10 @@ export function OrderSuccess() {
 
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center px-5 py-20 text-center md:py-28">
-      <m.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }} className="relative grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-gold-light to-gold-deep text-ink shadow-[0_20px_60px_-15px_var(--c-gold)]">
+      <m.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }} className="relative grid h-24 w-24 place-items-center rounded-full bg-gold text-ink">
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <m.path d="m5 12.5 4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.45 }} />
         </svg>
-        <span className="absolute inset-0 animate-ping rounded-full bg-gold/30 [animation-iteration-count:2]" />
       </m.div>
       <h1 className="enter font-display mt-8 text-4xl md:text-5xl" style={{ ["--d" as string]: 2 }}>
         {t("success.title")}

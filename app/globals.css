@@ -37,8 +37,8 @@ body {
   overflow-x: hidden;
 }
 ::selection {
-  background: var(--c-gold);
-  color: var(--c-ink);
+  background: color-mix(in srgb, var(--c-gold) 30%, transparent);
+  color: var(--c-ivory);
 }
 
 .font-display {
@@ -54,15 +54,12 @@ html[lang="ar"] .font-display {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .gold-text {
-  background: linear-gradient(100deg, var(--c-gold-deep), var(--c-gold-light) 40%, var(--c-gold) 60%, var(--c-gold-deep));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--c-gold);
 }
 .gold-line {
   height: 1px;
@@ -70,37 +67,20 @@ html[lang="ar"] .font-display {
 }
 
 @layer components {
-/* ───── Buttons with a golden shine sweeping across ───── */
+/* ───── Primary button: solid, quiet ───── */
 .btn-gold {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(135deg, var(--c-gold-light), var(--c-gold) 45%, var(--c-gold-deep));
-  color: #1a130b;
-  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--c-gold) 70%, transparent);
-  transition: transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
+  background: var(--c-ivory);
+  color: var(--c-ink);
+  transition: transform 0.25s var(--ease-lux), opacity 0.25s var(--ease-lux);
 }
-.btn-gold::after {
-  content: "";
-  position: absolute;
-  inset: -20% auto -20% 0;
-  width: 45%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-  transform: translateX(-160%) skewX(-20deg);
-  animation: shine 3.6s var(--ease-lux) infinite;
-  z-index: -1;
+@media (hover: hover) {
+  .btn-gold:hover {
+    opacity: 0.88;
+  }
 }
 .btn-gold:active {
-  transform: scale(0.97);
-}
-@keyframes shine {
-  0%,
-  55% {
-    transform: translateX(-160%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(360%) skewX(-20deg);
-  }
+  transform: scale(0.98);
 }
 .btn-ghost {
   border: 1px solid color-mix(in srgb, var(--c-ivory) 25%, transparent);
@@ -161,7 +141,7 @@ html.js [data-reveal]:not([data-in]) {
 .marquee {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 60s linear infinite;
 }
 [dir="rtl"] .marquee {
   animation-name: marquee-rtl;
@@ -217,7 +197,7 @@ html:not(.js) .img-fade {
 }
 @media (hover: hover) {
   .card:hover .card-img {
-    transform: scale(1.06);
+    transform: scale(1.03);
   }
   .card .card-cta {
     opacity: 0;
@@ -229,7 +209,7 @@ html:not(.js) .img-fade {
     transform: none;
   }
   .card:hover {
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px color-mix(in srgb, var(--c-gold) 35%, transparent);
+    box-shadow: 0 24px 50px -32px rgba(60, 45, 30, 0.35);
   }
 }
 
@@ -241,7 +221,7 @@ html:not(.js) .img-fade {
     transform: scale(1);
   }
   35% {
-    transform: scale(1.45);
+    transform: scale(1.2);
   }
   100% {
     transform: scale(1);
@@ -305,9 +285,9 @@ textarea {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--c-ivory);
+  background: var(--c-ink);
   border: 3px solid var(--c-gold);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 8px rgba(60, 45, 30, 0.2);
   cursor: grab;
 }
 .range2 input[type="range"]::-moz-range-thumb {
@@ -315,7 +295,7 @@ textarea {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--c-ivory);
+  background: var(--c-ink);
   border: 3px solid var(--c-gold);
   cursor: grab;
 }

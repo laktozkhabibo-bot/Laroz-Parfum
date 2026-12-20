@@ -9,7 +9,7 @@ import { products } from "@/data/products";
 import { site } from "@/site.config";
 import { theme } from "@/theme";
 import type { Locale } from "@/lib/types";
-import { GoldDust, Parallax } from "@/components/HeroFx";
+import { Parallax } from "@/components/HeroFx";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProductRail } from "@/components/ProductRail";
 import { ProductImage } from "@/components/ProductImage";
@@ -62,8 +62,7 @@ export default async function Home({ params }: Props) {
       {/* ───────── HERO ───────── */}
       <section className="grain relative -mt-16 overflow-hidden pt-16 md:-mt-20 md:pt-20">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute start-1/2 top-[38%] h-[120vw] w-[120vw] max-h-[900px] max-w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-gold)_22%,transparent),transparent_62%)] rtl:translate-x-1/2 md:start-[70%] md:top-1/2" />
-          <GoldDust />
+          <div className="absolute start-1/2 top-[38%] h-[120vw] w-[120vw] max-h-[900px] max-w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-gold)_9%,transparent),transparent_62%)] rtl:translate-x-1/2 md:start-[70%] md:top-1/2" />
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 pt-8 pb-14 md:min-h-[calc(100svh-7rem)] md:grid-cols-2 md:gap-12 md:px-8 md:pt-6">
           <div className="text-center md:text-start">
@@ -92,7 +91,7 @@ export default async function Home({ params }: Props) {
 
           <div className="enter-fade relative mx-auto w-[78%] max-w-[460px] md:w-full" style={{ ["--d" as string]: 3 }}>
             <Parallax>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border border-gold/40 bg-gradient-to-b from-ivory to-ivory-soft p-1.5 shadow-[0_40px_120px_-40px_color-mix(in_srgb,var(--c-gold)_70%,transparent)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border border-gold/20 bg-ivory-soft p-1.5 shadow-[0_30px_80px_-45px_rgba(60,45,30,.45)]">
                 <div className="relative h-full overflow-hidden rounded-t-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -108,7 +107,7 @@ export default async function Home({ params }: Props) {
                 </div>
               </div>
             </Parallax>
-            <div className="absolute -bottom-3 start-1/2 h-6 w-[70%] -translate-x-1/2 rounded-full bg-black/60 blur-xl rtl:translate-x-1/2" />
+            <div className="absolute -bottom-3 start-1/2 h-6 w-[70%] -translate-x-1/2 rounded-full bg-black/10 blur-xl rtl:translate-x-1/2" />
           </div>
 
           <div className="enter flex flex-col items-center gap-3 md:hidden" style={{ ["--d" as string]: 4 }}>
@@ -225,8 +224,8 @@ export default async function Home({ params }: Props) {
               </div>
             </div>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row md:flex-col lg:flex-row">
-              <a href={wa} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white">
-                <IconWhatsApp size={18} /> {t("visit.whatsapp")}
+              <a href={wa} target="_blank" rel="noopener" className="btn-ghost flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-ivory">
+                <IconWhatsApp size={18} className="text-[#25D366]" /> {t("visit.whatsapp")}
               </a>
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapQuery)}`} target="_blank" rel="noopener" className="btn-ghost rounded-full px-6 py-3.5 text-center text-sm text-ivory">
                 {t("visit.directions")}

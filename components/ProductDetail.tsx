@@ -123,12 +123,12 @@ export function ProductDetail({ product: initial }: { product: Product }) {
 
   const buttons = (compact = false) => (
     <div className={`flex gap-2.5 ${compact ? "" : "flex-col sm:flex-row"}`}>
-      <button onClick={add} disabled={!v} className={`btn-gold flex flex-1 items-center justify-center gap-2 rounded-full font-semibold ${compact ? "h-12 text-sm" : "h-14 text-base"}`}>
+      <button onClick={add} disabled={!v} className={`btn-gold flex items-center justify-center gap-2 rounded-full font-semibold ${compact ? "h-12 flex-1 text-sm" : "h-14 text-base sm:flex-1"}`}>
         <IconBag size={20} />
         {added ? t("product.added") : t("product.addToCart")}
       </button>
-      <button onClick={whatsapp} className={`flex items-center justify-center gap-2 rounded-full bg-[#25D366] font-semibold text-white transition-transform active:scale-[.97] ${compact ? "h-12 w-12 shrink-0" : "h-14 flex-1 text-base"}`} aria-label={t("product.orderWhatsapp")}>
-        <IconWhatsApp size={compact ? 22 : 20} />
+      <button onClick={whatsapp} className={`btn-ghost flex items-center justify-center gap-2 rounded-full font-semibold text-ivory ${compact ? "h-12 w-12 shrink-0" : "h-14 text-base sm:flex-1"}`} aria-label={t("product.orderWhatsapp")}>
+        <IconWhatsApp size={compact ? 22 : 20} className="text-[#25D366]" />
         {!compact && t("product.orderWhatsapp")}
       </button>
     </div>

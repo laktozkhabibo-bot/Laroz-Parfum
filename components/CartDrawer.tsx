@@ -36,7 +36,7 @@ export function CartDrawer() {
     <AnimatePresence>
       {open && (
         <m.div className="fixed inset-0 z-[60]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onClick={() => drawer.close()} />
+          <div className="absolute inset-0 bg-black/25 backdrop-blur-[2px]" onClick={() => drawer.close()} />
           <m.aside
             role="dialog"
             aria-label={t("cart.title")}

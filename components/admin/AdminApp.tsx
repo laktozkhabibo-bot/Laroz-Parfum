@@ -218,7 +218,7 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
                       aria-label={p.visible ? d.visible : d.hidden}
                       title={p.visible ? d.visible : d.hidden}
                     >
-                      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-ivory shadow transition-all ${p.visible ? "start-[22px]" : "start-0.5"}`} />
+                      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${p.visible ? "start-[22px]" : "start-0.5"}`} />
                     </button>
                     <button onClick={() => setEditing({ p, isNew: false })} className="rounded-full border border-ivory/15 px-3 py-1.5 text-xs hover:border-gold">
                       {d.edit}
@@ -314,7 +314,7 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
       <AnimatePresence>
         {editing && (
           <m.div className="fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/70" onClick={() => setEditing(null)} />
+            <div className="absolute inset-0 bg-black/30" onClick={() => setEditing(null)} />
             <m.div
               className="absolute inset-x-0 bottom-0 max-h-[94dvh] overflow-y-auto rounded-t-[28px] bg-ink-soft px-5 pt-5 md:inset-x-auto md:start-1/2 md:top-1/2 md:bottom-auto md:w-[720px] md:max-h-[88dvh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:rtl:translate-x-1/2"
               initial={{ y: 60, opacity: 0 }}

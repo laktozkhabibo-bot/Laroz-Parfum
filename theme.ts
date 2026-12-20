@@ -6,16 +6,16 @@
  */
 export const theme = {
   colors: {
-    // Dark luxury base
-    ink: "#0f0c0a", // page background (dark)
-    inkSoft: "#1a1512", // cards / sections on dark
-    ivory: "#f5efe4", // light background / text on dark
-    ivorySoft: "#ebe2d2",
-    gold: "#c99832", // main accent — the shop's own brand colour (from larozparfum.com)
-    goldLight: "#e5c77f",
-    goldDeep: "#8c6518",
-    rose: "#b5838d", // secondary accent (soft rose — "La Rose")
-    muted: "#a39a8c", // secondary text on dark
+    // Calm, light palette. The names are roles, not literal colours:
+    ink: "#f6f2ec", // page background (soft warm off-white)
+    inkSoft: "#eee8df", // cards / sections
+    ivory: "#2f2a26", // main text (warm charcoal) — also the main button colour
+    ivorySoft: "#fbf9f6", // background behind product photos
+    gold: "#8b7355", // accent (muted bronze, a quieter take on the shop's gold #c99832)
+    goldLight: "#6f5a42", // prices and accent text
+    goldDeep: "#a8916f", // light end of accent gradients (bars, size pill)
+    rose: "#9a7470", // discount badge (dusty rose)
+    muted: "#776e66", // secondary text
   },
   logo: {
     // Full logo image (PNG/SVG/WebP in /public/brand/). Leave "" to use mark + text below.

@@ -75,7 +75,7 @@ export function Header() {
 
   return (
     <>
-      <header className={`sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${scrolled ? "bg-ink/80 shadow-[0_10px_30px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl" : "bg-ink/0"}`}>
+      <header className={`sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${scrolled ? "bg-ink/80 shadow-[0_8px_24px_-20px_rgba(60,45,30,.5)] backdrop-blur-xl" : "bg-ink/0"}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 md:h-20 md:px-8">
           <button onClick={() => setMenu(true)} className="-ms-2 grid h-11 w-11 place-items-center rounded-full text-ivory md:hidden" aria-label={t("nav.menu")}>
             <IconMenu />
@@ -111,7 +111,7 @@ export function Header() {
       <AnimatePresence>
         {menu && (
           <m.div className="fixed inset-0 z-50 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMenu(false)} />
+            <div className="absolute inset-0 bg-black/25 backdrop-blur-sm" onClick={() => setMenu(false)} />
             <m.aside
               className="absolute inset-y-0 start-0 flex w-[84%] max-w-sm flex-col bg-ink-soft p-6 shadow-2xl"
               initial={{ x: locale === "ar" ? "100%" : "-100%" }}

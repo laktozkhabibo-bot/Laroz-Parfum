@@ -35,9 +35,9 @@ function layout(img: string | null, title: string, line: string, price: string, 
   const ar = hasArabic(title);
   return h(
     "div",
-    { width: 1200, height: 630, display: "flex", alignItems: "center", background: `radial-gradient(circle at 28% 50%, ${C.goldDeep}66 0%, ${C.ink} 55%)`, color: C.ivory, fontFamily: "Jost", padding: "0 70px", gap: 60 },
+    { width: 1200, height: 630, display: "flex", alignItems: "center", background: C.ink, color: C.ivory, fontFamily: "Jost", padding: "0 70px", gap: 60 },
     [
-      h("div", { display: "flex", width: 430, height: 520, borderRadius: "215px 215px 24px 24px", border: `3px solid ${C.gold}`, background: C.ivory, overflow: "hidden", alignItems: "center", justifyContent: "center", flexShrink: 0 }, img ? h("img", { width: 430, height: 520, objectFit: "cover" }, undefined, { src: img }) : null),
+      h("div", { display: "flex", width: 430, height: 520, borderRadius: "215px 215px 24px 24px", border: `2px solid ${C.goldDeep}`, background: C.ivorySoft, overflow: "hidden", alignItems: "center", justifyContent: "center", flexShrink: 0 }, img ? h("img", { width: 430, height: 520, objectFit: "cover" }, undefined, { src: img }) : null),
       h("div", { display: "flex", flexDirection: "column", flex: 1 }, [
         h("div", { display: "flex", fontSize: 22, letterSpacing: 10, color: C.gold }, "LAROZ PARFUM"),
         h("div", { display: "flex", width: 70, height: 2, background: C.gold, margin: "26px 0" }),
