@@ -35,6 +35,16 @@ export function Footer({ locale }: { locale: Locale }) {
             <p dir="ltr" className="text-start">
               <a href={`https://wa.me/${site.whatsapp}`} className="hover:text-gold">{site.phoneDisplay}</a>
             </p>
+            {site.email && (
+              <p dir="ltr" className="text-start">
+                <a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a>
+              </p>
+            )}
+            {site.instagram && (
+              <p dir="ltr" className="text-start">
+                <a href={site.instagram} target="_blank" rel="noopener" className="hover:text-gold">Instagram · @larozparfum</a>
+              </p>
+            )}
           </address>
         </div>
       </div>

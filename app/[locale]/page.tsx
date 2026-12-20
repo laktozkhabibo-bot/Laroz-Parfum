@@ -45,6 +45,8 @@ export default async function Home({ params }: Props) {
     url: `${site.url}/${locale}/`,
     image: `${site.url}/og/home.jpg`,
     telephone: `+${site.whatsapp}`,
+    email: site.email,
+    sameAs: site.instagram ? [site.instagram] : undefined,
     priceRange: "₺₺",
     currenciesAccepted: "TRY",
     paymentAccepted: "Cash, Credit Card, Bank Transfer",
