@@ -12,7 +12,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="relative mt-24 border-t border-gold/15 bg-ink-soft">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
         <div className="md:col-span-2">
-          <Logo />
+          <Logo full />
           <p className="mt-5 max-w-sm text-sm leading-7 text-muted">{t("footer.about")}</p>
         </div>
         <div>

@@ -1,5 +1,6 @@
 /**
- * ⚠️ PLACEHOLDER DATA (temporary names, prices and images).
+ * Imported from https://larozparfum.com on 2026-12-20 (scripts/import-laroz.ts).
+ * Empty fields (notes, family, longevity…) were not available on the site.
  *
  * ── HOW TO EDIT ──────────────────────────────────────────────
  *  • name / description: { ar, tr, en }
@@ -13,244 +14,66 @@ import type { Product } from "@/lib/types";
 
 export const products: Product[] = [
   {
-    "id": "p001",
-    "slug": "oud-royal",
+    "id": "lrz-12",
+    "slug": "tha-collector",
     "name": {
-      "ar": "عود رويال",
-      "tr": "Oud Royal",
-      "en": "Oud Royal"
+      "ar": "ذا كوليكتر عتيج",
+      "tr": "Tha Collector",
+      "en": "Tha Collector"
     },
     "description": {
-      "ar": "عود رويال: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Oud Royal: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Oud Royal: placeholder description — will be replaced with the real one."
+      "ar": "بكج ذا كولكتر من عتيجمكونات البكج :\n1- عطر ذا كوليكتور اصدار محدود - 200 مل\n- مقدمة العطر: زهر البرتقال، نبات العبقة- قلب العطر: عنبر، فانيلا- قاعدة العطر: نجيل الهند، أخشاب نادرة، مسك\n2- عطر ذا كوليكتور عود - 200 مل\n- مقدمة العطر: زعفران، اليوسفي، برتقال، برغموت، الكاسيس، البيتيتغرين- قلب العطر: الفاوانيا، سويد ابيض، ليذر، ياسمين، اوراق البنفسج، ورد- قاعدة العطر: عود، الأمبروكسان، خشب الأرز من فيرجينيا، باتشولي، نجيل الهند، مسك",
+      "tr": "بكج ذا كولكتر من عتيجمكونات البكج :\n1- عطر ذا كوليكتور اصدار محدود - 200 مل\n- مقدمة العطر: زهر البرتقال، نبات العبقة- قلب العطر: عنبر، فانيلا- قاعدة العطر: نجيل الهند، أخشاب نادرة، مسك\n2- عطر ذا كوليكتور عود - 200 مل\n- مقدمة العطر: زعفران، اليوسفي، برتقال، برغموت، الكاسيس، البيتيتغرين- قلب العطر: الفاوانيا، سويد ابيض، ليذر، ياسمين، اوراق البنفسج، ورد- قاعدة العطر: عود، الأمبروكسان، خشب الأرز من فيرجينيا، باتشولي، نجيل الهند، مسك",
+      "en": "بكج ذا كولكتر من عتيجمكونات البكج :\n1- عطر ذا كوليكتور اصدار محدود - 200 مل\n- مقدمة العطر: زهر البرتقال، نبات العبقة- قلب العطر: عنبر، فانيلا- قاعدة العطر: نجيل الهند، أخشاب نادرة، مسك\n2- عطر ذا كوليكتور عود - 200 مل\n- مقدمة العطر: زعفران، اليوسفي، برتقال، برغموت، الكاسيس، البيتيتغرين- قلب العطر: الفاوانيا، سويد ابيض، ليذر، ياسمين، اوراق البنفسج، ورد- قاعدة العطر: عود، الأمبروكسان، خشب الأرز من فيرجينيا، باتشولي، نجيل الهند، مسك"
     },
-    "brand": null,
-    "categories": [
-      "men",
-      "oud",
-      "oriental"
-    ],
-    "family": "woody",
+    "brand": "عتيج ـ Ateej",
+    "categories": [],
+    "family": null,
     "images": [
-      "/products/ph-oud-royal.webp",
-      "/products/ph-oud-royal-b.webp"
+      "/products/tha-collector-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 450,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 650,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 990,
+        "size_ml": 200,
+        "price": 7000,
         "compare_at_price": null
       }
     ],
     "discount_percent": null,
-    "notes": {
-      "top": [
-        "زعفران",
-        "هيل"
-      ],
-      "heart": [
-        "عود",
-        "ورد"
-      ],
-      "base": [
-        "عنبر",
-        "مسك",
-        "صندل"
-      ]
-    },
-    "longevity": 5,
-    "sillage": 4,
-    "occasions": [
-      "evening",
-      "special"
-    ],
+    "notes": null,
+    "longevity": null,
+    "sillage": null,
+    "occasions": [],
     "is_bestseller": true,
-    "is_new": false,
+    "is_new": true,
     "visible": true,
-    "created_at": "2026-11-01T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-12T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/ذا-كوليكتر-عتيج-ـ-tha-collector"
   },
   {
-    "id": "p002",
-    "slug": "rose-taifi",
+    "id": "lrz-11",
+    "slug": "laroz-11",
     "name": {
-      "ar": "ورد طائفي",
-      "tr": "Taif Gülü",
-      "en": "Taif Rose"
+      "ar": "ماهر بلاك",
+      "tr": "ماهر بلاك",
+      "en": "ماهر بلاك"
     },
     "description": {
-      "ar": "ورد طائفي: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Taif Gülü: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Taif Rose: placeholder description — will be replaced with the real one."
+      "ar": "عطر ماهر… ليس مجرد رائحة، بل حكاية تُروى على مهل، ونغمة تُعزف بثقة، وحضور يسبق الخطوات.\n\nفي اللحظة الأولى، يهمس ماهر بانتعاشٍ أنيق، كنسمة صباحٍ تلامس الروح قبل الحواس. تتفتح نوتاته برقيٍّ هادئ، فتمنحك شعورًا بالنقاء والثقة، وكأنك ترتدي هالةً من الضوء لا تُرى… لكنها تُحَسّ.\n\nثم يبدأ القلب بالخفقان؛ دفءٌ متوازن ينساب بسلاسة، يجمع بين القوة والنعومة في تناغمٍ ساحر. هنا تكمن شخصية ماهر: عطرٌ يعرف كيف يكون جريئًا دون صخب، وفخمًا دون مبالغة.\n\nأما القاعدة… فهي الوعد الذي لا يخلفه. عمقٌ ثابت، أثرٌ يدوم، وبصمةٌ تبقى في الذاكرة حتى بعد الغياب. إنه العطر الذي يختصر الحضور في كلمة واحدة: تميّز.\nمكونات العطر:افتتاحية العطر الفلفل الأسود, الفلفل الوردي و الزعفران; قلب العطر زيت الكاد, اللابدانوم, بلسم غرجان و الراوند; قاعدة العطر تتكون من الجلود, خشب الأرز, أخشاب الغاياك, الباتشولي, الطحالب و المسك.\nماهر… لأنك لا تبحث عن عطرٍ عابر، بل عن توقيعٍ يعبّر",
+      "tr": "عطر ماهر… ليس مجرد رائحة، بل حكاية تُروى على مهل، ونغمة تُعزف بثقة، وحضور يسبق الخطوات.\n\nفي اللحظة الأولى، يهمس ماهر بانتعاشٍ أنيق، كنسمة صباحٍ تلامس الروح قبل الحواس. تتفتح نوتاته برقيٍّ هادئ، فتمنحك شعورًا بالنقاء والثقة، وكأنك ترتدي هالةً من الضوء لا تُرى… لكنها تُحَسّ.\n\nثم يبدأ القلب بالخفقان؛ دفءٌ متوازن ينساب بسلاسة، يجمع بين القوة والنعومة في تناغمٍ ساحر. هنا تكمن شخصية ماهر: عطرٌ يعرف كيف يكون جريئًا دون صخب، وفخمًا دون مبالغة.\n\nأما القاعدة… فهي الوعد الذي لا يخلفه. عمقٌ ثابت، أثرٌ يدوم، وبصمةٌ تبقى في الذاكرة حتى بعد الغياب. إنه العطر الذي يختصر الحضور في كلمة واحدة: تميّز.\nمكونات العطر:افتتاحية العطر الفلفل الأسود, الفلفل الوردي و الزعفران; قلب العطر زيت الكاد, اللابدانوم, بلسم غرجان و الراوند; قاعدة العطر تتكون من الجلود, خشب الأرز, أخشاب الغاياك, الباتشولي, الطحالب و المسك.\nماهر… لأنك لا تبحث عن عطرٍ عابر، بل عن توقيعٍ يعبّر",
+      "en": "عطر ماهر… ليس مجرد رائحة، بل حكاية تُروى على مهل، ونغمة تُعزف بثقة، وحضور يسبق الخطوات.\n\nفي اللحظة الأولى، يهمس ماهر بانتعاشٍ أنيق، كنسمة صباحٍ تلامس الروح قبل الحواس. تتفتح نوتاته برقيٍّ هادئ، فتمنحك شعورًا بالنقاء والثقة، وكأنك ترتدي هالةً من الضوء لا تُرى… لكنها تُحَسّ.\n\nثم يبدأ القلب بالخفقان؛ دفءٌ متوازن ينساب بسلاسة، يجمع بين القوة والنعومة في تناغمٍ ساحر. هنا تكمن شخصية ماهر: عطرٌ يعرف كيف يكون جريئًا دون صخب، وفخمًا دون مبالغة.\n\nأما القاعدة… فهي الوعد الذي لا يخلفه. عمقٌ ثابت، أثرٌ يدوم، وبصمةٌ تبقى في الذاكرة حتى بعد الغياب. إنه العطر الذي يختصر الحضور في كلمة واحدة: تميّز.\nمكونات العطر:افتتاحية العطر الفلفل الأسود, الفلفل الوردي و الزعفران; قلب العطر زيت الكاد, اللابدانوم, بلسم غرجان و الراوند; قاعدة العطر تتكون من الجلود, خشب الأرز, أخشاب الغاياك, الباتشولي, الطحالب و المسك.\nماهر… لأنك لا تبحث عن عطرٍ عابر، بل عن توقيعٍ يعبّر"
     },
     "brand": null,
-    "categories": [
-      "women",
-      "oriental"
-    ],
-    "family": "floral",
+    "categories": [],
+    "family": null,
     "images": [
-      "/products/ph-rose-taifi.webp",
-      "/products/ph-rose-taifi-b.webp"
+      "/products/laroz-11-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 420,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 610,
-        "compare_at_price": null
-      },
-      {
         "size_ml": 100,
-        "price": 920,
+        "price": 2000,
         "compare_at_price": null
-      }
-    ],
-    "discount_percent": null,
-    "notes": {
-      "top": [
-        "برغموت",
-        "ليتشي"
-      ],
-      "heart": [
-        "ورد طائفي",
-        "فاوانيا"
-      ],
-      "base": [
-        "مسك أبيض",
-        "عنبر"
-      ]
-    },
-    "longevity": 4,
-    "sillage": 3,
-    "occasions": [
-      "daily",
-      "evening"
-    ],
-    "is_bestseller": true,
-    "is_new": false,
-    "visible": true,
-    "created_at": "2026-11-04T00:00:00.000Z",
-    "source_url": null
-  },
-  {
-    "id": "p003",
-    "slug": "white-musk",
-    "name": {
-      "ar": "مسك أبيض",
-      "tr": "Beyaz Misk",
-      "en": "White Musk"
-    },
-    "description": {
-      "ar": "مسك أبيض: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Beyaz Misk: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "White Musk: placeholder description — will be replaced with the real one."
-    },
-    "brand": null,
-    "categories": [
-      "unisex",
-      "musk"
-    ],
-    "family": "fresh",
-    "images": [
-      "/products/ph-white-musk.webp",
-      "/products/ph-white-musk-b.webp"
-    ],
-    "variants": [
-      {
-        "size_ml": 30,
-        "price": 350,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 510,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 770,
-        "compare_at_price": null
-      }
-    ],
-    "discount_percent": null,
-    "notes": {
-      "top": [
-        "ألدهيدات"
-      ],
-      "heart": [
-        "زنبق",
-        "مسك"
-      ],
-      "base": [
-        "مسك أبيض",
-        "خشب الأرز"
-      ]
-    },
-    "longevity": 3,
-    "sillage": 2,
-    "occasions": [
-      "daily"
-    ],
-    "is_bestseller": true,
-    "is_new": false,
-    "visible": true,
-    "created_at": "2026-11-07T00:00:00.000Z",
-    "source_url": null
-  },
-  {
-    "id": "p004",
-    "slug": "amber-night",
-    "name": {
-      "ar": "ليالي العنبر",
-      "tr": "Amber Gecesi",
-      "en": "Amber Night"
-    },
-    "description": {
-      "ar": "ليالي العنبر: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Amber Gecesi: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Amber Night: placeholder description — will be replaced with the real one."
-    },
-    "brand": null,
-    "categories": [
-      "unisex",
-      "oriental"
-    ],
-    "family": "sweet",
-    "images": [
-      "/products/ph-amber-night.webp",
-      "/products/ph-amber-night-b.webp"
-    ],
-    "variants": [
-      {
-        "size_ml": 30,
-        "price": 380,
-        "compare_at_price": 480
-      },
-      {
-        "size_ml": 50,
-        "price": 560,
-        "compare_at_price": 700
-      },
-      {
-        "size_ml": 100,
-        "price": 850,
-        "compare_at_price": 1060
       }
     ],
     "discount_percent": null,
@@ -261,166 +84,188 @@ export const products: Product[] = [
     "is_bestseller": false,
     "is_new": true,
     "visible": true,
-    "created_at": "2026-11-10T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-11T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/ماهر-بلاك"
   },
   {
-    "id": "p005",
-    "slug": "sultan",
+    "id": "lrz-10",
+    "slug": "laroz-10",
     "name": {
-      "ar": "سلطان",
-      "tr": "Sultan",
-      "en": "Sultan"
+      "ar": "احلام العرب",
+      "tr": "احلام العرب",
+      "en": "احلام العرب"
     },
     "description": {
-      "ar": "سلطان: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Sultan: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Sultan: placeholder description — will be replaced with the real one."
+      "ar": "عطر احلام العرب من ارض الزعفران مع دودران",
+      "tr": "عطر احلام العرب من ارض الزعفران مع دودران",
+      "en": "عطر احلام العرب من ارض الزعفران مع دودران"
     },
-    "brand": null,
+    "brand": "ارض الزعفران ـ Ard Al Zaafaran",
     "categories": [
-      "men",
-      "oriental",
-      "oud"
+      "oriental"
     ],
-    "family": "oriental",
+    "family": null,
     "images": [
-      "/products/ph-sultan.webp",
-      "/products/ph-sultan-b.webp"
+      "/products/laroz-10-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 520,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 750,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 1140,
+        "size_ml": 0,
+        "price": 2000,
         "compare_at_price": null
       }
     ],
     "discount_percent": null,
-    "notes": {
-      "top": [
-        "فلفل وردي",
-        "قرفة"
-      ],
-      "heart": [
-        "عود",
-        "جلد"
-      ],
-      "base": [
-        "عنبر",
-        "بخور",
-        "باتشولي"
-      ]
-    },
-    "longevity": 5,
-    "sillage": 5,
-    "occasions": [
-      "special"
-    ],
+    "notes": null,
+    "longevity": null,
+    "sillage": null,
+    "occasions": [],
     "is_bestseller": true,
-    "is_new": false,
+    "is_new": true,
     "visible": true,
-    "created_at": "2026-11-13T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-10T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/احلام-العرب"
   },
   {
-    "id": "p006",
-    "slug": "marine",
+    "id": "lrz-9",
+    "slug": "ehsas-khas",
     "name": {
-      "ar": "مارين",
-      "tr": "Marine",
-      "en": "Marine"
+      "ar": "أحساس خاص",
+      "tr": "Ehsas Khas",
+      "en": "Ehsas Khas"
     },
     "description": {
-      "ar": "مارين: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Marine: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Marine: placeholder description — will be replaced with the real one."
+      "ar": "يجسد شعوراً فريداً، عطر شرقي تابلي دافئ. يمزج هذا العطر بين نضارة التوابل مع عمق العود وقاعدة دافئة من العنبر والفانيليا. يفتتح العطر بنفحات حارة من التوابل، تليها طبقات من الورد والعود، ليستقر على قاعدة عنبرية حلوة ودافئة",
+      "tr": "يجسد شعوراً فريداً، عطر شرقي تابلي دافئ. يمزج هذا العطر بين نضارة التوابل مع عمق العود وقاعدة دافئة من العنبر والفانيليا. يفتتح العطر بنفحات حارة من التوابل، تليها طبقات من الورد والعود، ليستقر على قاعدة عنبرية حلوة ودافئة",
+      "en": "يجسد شعوراً فريداً، عطر شرقي تابلي دافئ. يمزج هذا العطر بين نضارة التوابل مع عمق العود وقاعدة دافئة من العنبر والفانيليا. يفتتح العطر بنفحات حارة من التوابل، تليها طبقات من الورد والعود، ليستقر على قاعدة عنبرية حلوة ودافئة"
+    },
+    "brand": null,
+    "categories": [],
+    "family": null,
+    "images": [
+      "/products/ehsas-khas-1.webp"
+    ],
+    "variants": [
+      {
+        "size_ml": 100,
+        "price": 2660,
+        "compare_at_price": 3800
+      }
+    ],
+    "discount_percent": null,
+    "notes": null,
+    "longevity": null,
+    "sillage": null,
+    "occasions": [],
+    "is_bestseller": true,
+    "is_new": true,
+    "visible": true,
+    "created_at": "2026-02-09T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/أحساس-خاص-ehsas-khas"
+  },
+  {
+    "id": "lrz-8",
+    "slug": "cambodian-oud",
+    "name": {
+      "ar": "دهن العود كمبودي",
+      "tr": "Cambodian Oud",
+      "en": "Cambodian Oud"
+    },
+    "description": {
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
+    },
+    "brand": "عبدالصمد القرشي ـ  Abdul Samad Al Qurashi",
+    "categories": [],
+    "family": null,
+    "images": [
+      "/products/cambodian-oud-1.webp"
+    ],
+    "variants": [
+      {
+        "size_ml": 0,
+        "price": 70,
+        "compare_at_price": null
+      }
+    ],
+    "discount_percent": null,
+    "notes": null,
+    "longevity": null,
+    "sillage": null,
+    "occasions": [],
+    "is_bestseller": false,
+    "is_new": true,
+    "visible": true,
+    "created_at": "2026-02-08T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/دهن-العود-كمبودي"
+  },
+  {
+    "id": "lrz-7",
+    "slug": "wisper",
+    "name": {
+      "ar": "ويسبر",
+      "tr": "Wisper",
+      "en": "Wisper"
+    },
+    "description": {
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
+    },
+    "brand": "أجمل ـ AJMAL",
+    "categories": [
+      "unisex",
+      "men"
+    ],
+    "family": null,
+    "images": [
+      "/products/wisper-1.webp"
+    ],
+    "variants": [
+      {
+        "size_ml": 0,
+        "price": 9,
+        "compare_at_price": null
+      }
+    ],
+    "discount_percent": null,
+    "notes": null,
+    "longevity": null,
+    "sillage": null,
+    "occasions": [],
+    "is_bestseller": true,
+    "is_new": true,
+    "visible": true,
+    "created_at": "2026-02-07T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/ويسبر"
+  },
+  {
+    "id": "lrz-6",
+    "slug": "royal-oud",
+    "name": {
+      "ar": "عود ملكي",
+      "tr": "Royal Oud",
+      "en": "Royal Oud"
+    },
+    "description": {
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
     },
     "brand": null,
     "categories": [
       "men"
     ],
-    "family": "fresh",
+    "family": null,
     "images": [
-      "/products/ph-marine.webp",
-      "/products/ph-marine-b.webp"
+      "/products/royal-oud-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 380,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 550,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 840,
-        "compare_at_price": null
-      }
-    ],
-    "discount_percent": null,
-    "notes": null,
-    "longevity": 3,
-    "sillage": 3,
-    "occasions": [
-      "daily"
-    ],
-    "is_bestseller": false,
-    "is_new": true,
-    "visible": true,
-    "created_at": "2026-11-16T00:00:00.000Z",
-    "source_url": null
-  },
-  {
-    "id": "p007",
-    "slug": "jasmine",
-    "name": {
-      "ar": "ياسمين الشام",
-      "tr": "Şam Yasemini",
-      "en": "Damask Jasmine"
-    },
-    "description": {
-      "ar": "ياسمين الشام: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Şam Yasemini: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Damask Jasmine: placeholder description — will be replaced with the real one."
-    },
-    "brand": null,
-    "categories": [
-      "women"
-    ],
-    "family": "floral",
-    "images": [
-      "/products/ph-jasmine.webp",
-      "/products/ph-jasmine-b.webp"
-    ],
-    "variants": [
-      {
-        "size_ml": 30,
-        "price": 340,
-        "compare_at_price": 400
-      },
-      {
-        "size_ml": 50,
-        "price": 490,
-        "compare_at_price": 580
-      },
-      {
-        "size_ml": 100,
-        "price": 750,
-        "compare_at_price": 880
+        "size_ml": 0,
+        "price": 100,
+        "compare_at_price": 200
       }
     ],
     "discount_percent": null,
@@ -431,100 +276,36 @@ export const products: Product[] = [
     "is_bestseller": false,
     "is_new": false,
     "visible": true,
-    "created_at": "2026-11-19T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-06T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/عود-ملكي"
   },
   {
-    "id": "p008",
-    "slug": "black-oud",
+    "id": "lrz-5",
+    "slug": "la-yuqawam",
     "name": {
-      "ar": "عود أسود",
-      "tr": "Siyah Oud",
-      "en": "Black Oud"
+      "ar": "لا يوكم",
+      "tr": "La Yuqawam",
+      "en": "La Yuqawam"
     },
     "description": {
-      "ar": "عود أسود: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Siyah Oud: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Black Oud: placeholder description — will be replaced with the real one."
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
     },
-    "brand": null,
+    "brand": "الرصاصي ـ Rasasi",
     "categories": [
-      "unisex",
-      "oud"
+      "oriental",
+      "men"
     ],
-    "family": "woody",
+    "family": null,
     "images": [
-      "/products/ph-black-oud.webp",
-      "/products/ph-black-oud-b.webp"
+      "/products/la-yuqawam-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 560,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 810,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 1230,
-        "compare_at_price": null
-      }
-    ],
-    "discount_percent": null,
-    "notes": null,
-    "longevity": 5,
-    "sillage": 4,
-    "occasions": [
-      "evening",
-      "special"
-    ],
-    "is_bestseller": false,
-    "is_new": true,
-    "visible": true,
-    "created_at": "2026-11-22T00:00:00.000Z",
-    "source_url": null
-  },
-  {
-    "id": "p009",
-    "slug": "vanilla-cashmere",
-    "name": {
-      "ar": "فانيلا كشمير",
-      "tr": "Vanilya Kaşmir",
-      "en": "Vanilla Cashmere"
-    },
-    "description": {
-      "ar": "فانيلا كشمير: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Vanilya Kaşmir: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Vanilla Cashmere: placeholder description — will be replaced with the real one."
-    },
-    "brand": null,
-    "categories": [
-      "women"
-    ],
-    "family": "sweet",
-    "images": [
-      "/products/ph-vanilla.webp",
-      "/products/ph-vanilla-b.webp"
-    ],
-    "variants": [
-      {
-        "size_ml": 30,
-        "price": 390,
-        "compare_at_price": 430
-      },
-      {
-        "size_ml": 50,
-        "price": 560,
-        "compare_at_price": 620
-      },
-      {
-        "size_ml": 100,
-        "price": 860,
-        "compare_at_price": 950
+        "size_ml": 0,
+        "price": 10.5,
+        "compare_at_price": 15
       }
     ],
     "discount_percent": null,
@@ -535,99 +316,34 @@ export const products: Product[] = [
     "is_bestseller": true,
     "is_new": false,
     "visible": true,
-    "created_at": "2026-11-25T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-05T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/لا-يوكم"
   },
   {
-    "id": "p010",
-    "slug": "musk-tahara",
+    "id": "lrz-4",
+    "slug": "shaghaf-oud",
     "name": {
-      "ar": "مسك الطهارة",
-      "tr": "Tahara Miski",
-      "en": "Musk Tahara"
+      "ar": "شغف عود",
+      "tr": "Shaghaf Oud",
+      "en": "Shaghaf Oud"
     },
     "description": {
-      "ar": "مسك الطهارة: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Tahara Miski: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Musk Tahara: placeholder description — will be replaced with the real one."
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
     },
-    "brand": null,
+    "brand": "العز للعود ـ ALEZZ OUD",
     "categories": [
-      "unisex",
-      "musk"
+      "men"
     ],
-    "family": "fresh",
+    "family": null,
     "images": [
-      "/products/ph-musk-tahara.webp",
-      "/products/ph-musk-tahara-b.webp"
+      "/products/shaghaf-oud-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 250,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 360,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 550,
-        "compare_at_price": null
-      }
-    ],
-    "discount_percent": null,
-    "notes": null,
-    "longevity": 3,
-    "sillage": 2,
-    "occasions": [
-      "daily"
-    ],
-    "is_bestseller": true,
-    "is_new": false,
-    "visible": true,
-    "created_at": "2026-11-28T00:00:00.000Z",
-    "source_url": null
-  },
-  {
-    "id": "p011",
-    "slug": "saffron-gold",
-    "name": {
-      "ar": "زعفران ذهبي",
-      "tr": "Altın Safran",
-      "en": "Golden Saffron"
-    },
-    "description": {
-      "ar": "زعفران ذهبي: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Altın Safran: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Golden Saffron: placeholder description — will be replaced with the real one."
-    },
-    "brand": null,
-    "categories": [
-      "unisex",
-      "oriental"
-    ],
-    "family": "oriental",
-    "images": [
-      "/products/ph-saffron.webp",
-      "/products/ph-saffron-b.webp"
-    ],
-    "variants": [
-      {
-        "size_ml": 30,
-        "price": 500,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 730,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 1100,
+        "size_ml": 0,
+        "price": 800,
         "compare_at_price": null
       }
     ],
@@ -636,50 +352,38 @@ export const products: Product[] = [
     "longevity": null,
     "sillage": null,
     "occasions": [],
-    "is_bestseller": false,
-    "is_new": true,
+    "is_bestseller": true,
+    "is_new": false,
     "visible": true,
-    "created_at": "2026-12-01T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-04T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/شغف-عود"
   },
   {
-    "id": "p012",
-    "slug": "citrus-bloom",
+    "id": "lrz-3",
+    "slug": "interlude",
     "name": {
-      "ar": "سيتروس",
-      "tr": "Narenciye",
-      "en": "Citrus Bloom"
+      "ar": "إنترلود",
+      "tr": "Interlude",
+      "en": "Interlude"
     },
     "description": {
-      "ar": "سيتروس: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Narenciye: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Citrus Bloom: placeholder description — will be replaced with the real one."
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
     },
-    "brand": null,
+    "brand": "لافيرن ـ LAVERNE",
     "categories": [
-      "men",
       "unisex"
     ],
-    "family": "fresh",
+    "family": null,
     "images": [
-      "/products/ph-citrus.webp",
-      "/products/ph-citrus-b.webp"
+      "/products/interlude-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 270,
-        "compare_at_price": 360
-      },
-      {
-        "size_ml": 50,
-        "price": 390,
-        "compare_at_price": 520
-      },
-      {
-        "size_ml": 100,
-        "price": 590,
-        "compare_at_price": 790
+        "size_ml": 0,
+        "price": 297.5,
+        "compare_at_price": 350
       }
     ],
     "discount_percent": null,
@@ -687,50 +391,38 @@ export const products: Product[] = [
     "longevity": null,
     "sillage": null,
     "occasions": [],
-    "is_bestseller": false,
+    "is_bestseller": true,
     "is_new": false,
     "visible": true,
-    "created_at": "2026-12-04T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-03T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/إنترلود"
   },
   {
-    "id": "p013",
-    "slug": "leather-oud",
+    "id": "lrz-2",
+    "slug": "ramaq",
     "name": {
-      "ar": "جلد وعود",
-      "tr": "Deri & Oud",
-      "en": "Leather & Oud"
+      "ar": "رماق",
+      "tr": "Ramaq",
+      "en": "Ramaq"
     },
     "description": {
-      "ar": "جلد وعود: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Deri & Oud: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Leather & Oud: placeholder description — will be replaced with the real one."
+      "ar": "عطر صُمم ليجسد الفخامة والرقي في كل نفحة، حيث تمتزج المكونات المختارة بعناية لتمنحك تجربة عطرية غنية تدوم طوال اليوم. يبدأ العطر بنفحات جذابة تترك انطباعًا أوليًا قويًا، ثم يتطور إلى قلب متوازن يعكس الأناقة والدفء، ويستقر على قاعدة عميقة تمنح ثباتًا وفوحانًا مميزين. خيار مثالي لأصحاب الذوق الرفيع الباحثين عن التميز والحضور اللافت في كل مناسبة.",
+      "tr": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence.",
+      "en": "A fragrance crafted to embody luxury and sophistication in every spray. Carefully selected notes blend harmoniously to create a rich scent experience that lasts all day. It opens with captivating top notes that leave a powerful first impression, evolves into a refined and warm heart, and settles into a deep base that ensures remarkable longevity and projection. An ideal choice for those who appreciate elegance, distinction, and a memorable presence."
     },
-    "brand": null,
+    "brand": "دخون الاماراتية ـ دخوني DKHOON ELEMAIRAT",
     "categories": [
-      "men",
-      "oud"
+      "oriental"
     ],
-    "family": "woody",
+    "family": null,
     "images": [
-      "/products/ph-leather.webp",
-      "/products/ph-leather-b.webp"
+      "/products/ramaq-1.webp"
     ],
     "variants": [
       {
-        "size_ml": 30,
-        "price": 540,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 780,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 1190,
-        "compare_at_price": null
+        "size_ml": 0,
+        "price": 451,
+        "compare_at_price": 550
       }
     ],
     "discount_percent": null,
@@ -738,62 +430,10 @@ export const products: Product[] = [
     "longevity": null,
     "sillage": null,
     "occasions": [],
-    "is_bestseller": false,
+    "is_bestseller": true,
     "is_new": false,
     "visible": true,
-    "created_at": "2026-12-07T00:00:00.000Z",
-    "source_url": null
-  },
-  {
-    "id": "p014",
-    "slug": "bakhoor",
-    "name": {
-      "ar": "بخور",
-      "tr": "Buhur",
-      "en": "Bakhoor"
-    },
-    "description": {
-      "ar": "بخور: وصف مؤقت — سيُستبدل بالوصف الحقيقي للعطر.",
-      "tr": "Buhur: geçici açıklama — gerçek açıklama ile değiştirilecek.",
-      "en": "Bakhoor: placeholder description — will be replaced with the real one."
-    },
-    "brand": null,
-    "categories": [
-      "unisex",
-      "oriental",
-      "oud"
-    ],
-    "family": "oriental",
-    "images": [
-      "/products/ph-bakhoor.webp",
-      "/products/ph-bakhoor-b.webp"
-    ],
-    "variants": [
-      {
-        "size_ml": 30,
-        "price": 470,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 50,
-        "price": 680,
-        "compare_at_price": null
-      },
-      {
-        "size_ml": 100,
-        "price": 1030,
-        "compare_at_price": null
-      }
-    ],
-    "discount_percent": null,
-    "notes": null,
-    "longevity": null,
-    "sillage": null,
-    "occasions": [],
-    "is_bestseller": false,
-    "is_new": true,
-    "visible": true,
-    "created_at": "2026-12-10T00:00:00.000Z",
-    "source_url": null
+    "created_at": "2026-02-02T00:00:00.000Z",
+    "source_url": "https://larozparfum.com/products/رماق"
   }
 ];

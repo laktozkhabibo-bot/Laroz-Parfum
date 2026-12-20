@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import type { Product } from "@/lib/types";
 import { loc } from "@/lib/i18n";
-import { discountOf, minPrice, productHref, variantPrice } from "@/lib/catalog";
+import { brandLabel, discountOf, minPrice, productHref, variantPrice } from "@/lib/catalog";
 import { cart, drawer, staticSlugs } from "@/lib/store";
 import { flyToCart } from "@/lib/fly";
 import { navigateWithTransition } from "@/lib/transition";
@@ -23,6 +23,7 @@ export function ProductCard({ product: p, index = 0, priority = false }: { produ
   const disc = discountOf(p);
   const multi = p.variants.length > 1;
   const cat = p.categories[0];
+  const brand = brandLabel(p.brand, locale);
 
   const quickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -34,7 +35,7 @@ export function ProductCard({ product: p, index = 0, priority = false }: { produ
   };
 
   return (
-    <article data-reveal style={{ ["--i" as string]: index % 4 }} className="card group relative flex flex-col overflow-hidden rounded-[var(--radius)] bg-ink-soft ring-1 ring-ivory/5 transition-shadow duration-500">
+    <article data-reveal style={{ ["--i" as string]: index % 4 }} className="card group relative flex h-full flex-col overflow-hidden rounded-[var(--radius)] bg-ink-soft ring-1 ring-ivory/5 transition-shadow duration-500">
       <Link
         href={href}
         onClick={(e) => {
@@ -52,8 +53,8 @@ export function ProductCard({ product: p, index = 0, priority = false }: { produ
           </div>
         </div>
         <div className="flex flex-1 flex-col gap-1 p-3 pb-14 md:p-4 md:pb-16">
-          {cat && <span className="text-[11px] tracking-wider text-gold/80">{t(`categories.${cat}`)}</span>}
-          <h3 className="font-display line-clamp-2 text-[17px] leading-snug text-ivory md:text-lg">{name}</h3>
+          {brand ? <span className="line-clamp-1 text-[11px] tracking-wider text-gold/80">{brand}</span> : cat ? <span className="text-[11px] tracking-wider text-gold/80">{t(`categories.${cat}`)}</span> : null}
+          <h3 dir="auto" className="font-display text-start line-clamp-2 text-[17px] leading-snug text-ivory md:text-lg">{name}</h3>
           <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5 pt-1">
             {multi && <span className="text-[11px] text-muted">{t("product.from")}</span>}
             <Price price={price} compare={compare} size="sm" />

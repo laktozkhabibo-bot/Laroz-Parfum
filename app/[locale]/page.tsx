@@ -1,4 +1,6 @@
 import Link from "next/link";
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { getMessages, translate, isLocale } from "@/lib/i18n";
 import { asset, CATEGORY_SLUGS } from "@/lib/catalog";
@@ -29,7 +31,9 @@ export default async function Home({ params }: Props) {
   const m = getMessages(locale);
   const t = (k: string, v?: Record<string, string | number>) => translate(m, k, v);
   const wa = `https://wa.me/${site.whatsapp}`;
-  const catImage = (c: string) => products.find((p) => p.visible && p.categories.includes(c as never))?.images[0];
+  // the shop's own category images (public/categories/*.webp, from the import) → else a product photo
+  const catImage = (c: string) =>
+    fs.existsSync(path.join(process.cwd(), "public", "categories", `${c}.webp`)) ? `/categories/${c}.webp` : products.find((p) => p.visible && p.categories.includes(c as never))?.images[0];
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&hl=${locale}&z=16&output=embed`;
 
   const localBusiness = {

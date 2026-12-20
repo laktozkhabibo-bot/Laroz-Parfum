@@ -99,7 +99,7 @@
     "new": "Yeni",
     "bestseller": "Çok Satan",
     "quickAdd": "Hızlı Ekle",
-    "waMessage": "Merhaba, bu parfümü sipariş etmek istiyorum:\n{name} — {size}ml\nFiyat: {price}\n{url}",
+    "waMessage": "Merhaba, bu parfümü sipariş etmek istiyorum:\n{name}{size}\nFiyat: {price}\n{url}",
     "outOfStock": "Stokta yok",
     "family": "Koku Ailesi",
     "category": "Kategori"

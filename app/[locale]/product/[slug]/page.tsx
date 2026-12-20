@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = getMessages(locale);
   const name = loc(p.name, locale);
   const cat = p.categories[0] ? translate(m, `categories.${p.categories[0]}`) : "";
-  const sizes = p.variants.map((v) => `${v.size_ml}ml`).join(" / ");
+  const sizes = p.variants.filter((v) => v.size_ml > 0).map((v) => `${v.size_ml}ml`).join(" / ") || (p.brand ?? "").split(/\s+ـ\s+/)[0] || "Laroz";
   const price = formatPrice(minPrice(p).price, locale);
   return pageMeta({
     locale,
@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: Props) {
       seller: { "@type": "Store", name: site.name, "@id": `${site.url}/#store` },
       offers: p.variants.map((v) => ({
         "@type": "Offer",
-        name: `${name} ${v.size_ml}ml`,
+        name: v.size_ml > 0 ? `${name} ${v.size_ml}ml` : name,
         price: variantPrice(p, v).price,
         priceCurrency: "TRY",
         availability: "https://schema.org/InStock",

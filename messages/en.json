@@ -99,7 +99,7 @@
     "new": "New",
     "bestseller": "Best seller",
     "quickAdd": "Quick add",
-    "waMessage": "Hello, I'd like to order this perfume:\n{name} — {size}ml\nPrice: {price}\n{url}",
+    "waMessage": "Hello, I'd like to order this perfume:\n{name}{size}\nPrice: {price}\n{url}",
     "outOfStock": "Out of stock",
     "family": "Family",
     "category": "Category"

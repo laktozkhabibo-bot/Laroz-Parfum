@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { m } from "motion/react";
 import type { Product } from "@/lib/types";
 import { loc } from "@/lib/i18n";
-import { asset, BASE_PATH, discountOf, productHref, similarProducts, srcSet, thumb, variantPrice } from "@/lib/catalog";
+import { asset, BASE_PATH, brandLabel, discountOf, productHref, similarProducts, sizeLabel, srcSet, thumb, variantPrice } from "@/lib/catalog";
 import { cart, drawer, getCatalog, useCatalog, useMounted, staticSlugs } from "@/lib/store";
 import { flyToCart } from "@/lib/fly";
 import { useTransitionReady } from "@/lib/transition";
@@ -114,7 +114,7 @@ export function ProductDetail({ product: initial }: { product: Product }) {
   };
   const whatsapp = () => {
     const url = `${window.location.origin}${BASE_PATH}${productHref(locale, p, staticSlugs)}`;
-    const msg = t("product.waMessage", { name, size: v?.size_ml ?? "", price: `${price} ₺`, url });
+    const msg = t("product.waMessage", { name, size: v && v.size_ml > 0 ? ` — ${v.size_ml}ml` : "", price: `${price} ₺`, url });
     window.open(waLink(msg), "_blank", "noopener");
   };
 
@@ -190,14 +190,14 @@ export function ProductDetail({ product: initial }: { product: Product }) {
             ))}
             {p.family && <span className="rounded-full border border-ivory/15 px-3 py-1 text-ivory/70">{t(`families.${p.family}`)}</span>}
           </nav>
-          <h1 className="font-display text-4xl leading-tight text-ivory md:text-6xl">{name}</h1>
-          {p.brand && <p className="mt-1 text-sm tracking-widest text-muted">{p.brand}</p>}
+          <h1 dir="auto" className="font-display text-start text-4xl leading-tight text-ivory md:text-6xl">{name}</h1>
+          {p.brand && <p className="mt-2 text-sm tracking-wider text-muted">{brandLabel(p.brand, locale)}</p>}
 
           <div className="mt-5">
             <Price price={price} compare={compare} size="lg" animate />
           </div>
 
-          {p.variants.length > 0 && (
+          {p.variants.some((x) => x.size_ml > 0) && (
             <div className="mt-7">
               <p className="mb-3 text-sm text-ivory/70">{t("product.size")}</p>
               <div className="flex flex-wrap gap-2.5" role="radiogroup" aria-label={t("product.size")}>
@@ -226,7 +226,7 @@ export function ProductDetail({ product: initial }: { product: Product }) {
           {desc && (
             <section className="mt-10">
               <h2 className="mb-3 text-xs tracking-[0.3em] text-gold">{t("product.description")}</h2>
-              <p className="leading-8 whitespace-pre-line text-ivory/80">{desc}</p>
+              <p dir="auto" className="text-start leading-8 whitespace-pre-line text-ivory/80">{desc}</p>
             </section>
           )}
 
@@ -271,7 +271,8 @@ export function ProductDetail({ product: initial }: { product: Product }) {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm text-ivory/80">
-              {name} · <span dir="ltr">{v?.size_ml} ml</span>
+              {name}
+              {v && v.size_ml > 0 ? <> · <span dir="ltr">{sizeLabel(v.size_ml)}</span></> : null}
             </p>
             <Price price={price} size="sm" animate />
           </div>

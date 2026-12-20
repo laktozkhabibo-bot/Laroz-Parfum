@@ -5,7 +5,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useI18n } from "./I18nProvider";
 import { cart, drawer, useCart, useDrawer } from "@/lib/store";
 import { loc, formatPrice } from "@/lib/i18n";
-import { asset, thumb } from "@/lib/catalog";
+import { asset, sizeLabel, thumb } from "@/lib/catalog";
 import { site } from "@/site.config";
 import { IconBag, IconClose, IconMinus, IconPlus, IconTrash } from "./Icons";
 import { Price } from "./Price";
@@ -90,7 +90,7 @@ export function CartDrawer() {
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <p className="font-display truncate text-lg leading-tight">{loc(i.name, locale)}</p>
-                              <p className="text-xs text-muted">{i.size_ml} ml</p>
+                              <p className="text-xs text-muted" dir="ltr">{sizeLabel(i.size_ml)}</p>
                             </div>
                             <button onClick={() => cart.remove(i.product_id, i.size_ml)} className="grid h-8 w-8 place-items-center rounded-full text-muted hover:text-rose" aria-label={t("cart.remove")}>
                               <IconTrash size={17} />

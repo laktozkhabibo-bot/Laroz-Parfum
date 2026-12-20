@@ -11,9 +11,9 @@ export const theme = {
     inkSoft: "#1a1512", // cards / sections on dark
     ivory: "#f5efe4", // light background / text on dark
     ivorySoft: "#ebe2d2",
-    gold: "#c8a15a", // main accent
-    goldLight: "#e6cb8f",
-    goldDeep: "#8f6b2e",
+    gold: "#c99832", // main accent — the shop's own brand colour (from larozparfum.com)
+    goldLight: "#e5c77f",
+    goldDeep: "#8c6518",
     rose: "#b5838d", // secondary accent (soft rose — "La Rose")
     muted: "#a39a8c", // secondary text on dark
   },
@@ -21,7 +21,9 @@ export const theme = {
     // Full logo image (PNG/SVG/WebP in /public/brand/). Leave "" to use mark + text below.
     image: "",
     // Small emblem shown next to the text logo (also used as favicon: app/icon.svg)
-    mark: "/brand/mark.svg",
+    mark: "/brand/mark.webp", // swan emblem cropped from the shop's logo (scripts/brand-assets.ts)
+    // Full original logo (used in the footer)
+    full: "/brand/logo.webp",
     text: "LAROZ",
     tagline: "PARFUM",
   },

@@ -99,7 +99,7 @@
     "new": "جديد",
     "bestseller": "الأكثر طلباً",
     "quickAdd": "إضافة سريعة",
-    "waMessage": "مرحباً، أريد طلب هذا العطر:\n{name} — {size}ml\nالسعر: {price}\n{url}",
+    "waMessage": "مرحباً، أريد طلب هذا العطر:\n{name}{size}\nالسعر: {price}\n{url}",
     "outOfStock": "غير متوفر",
     "family": "العائلة",
     "category": "القسم"

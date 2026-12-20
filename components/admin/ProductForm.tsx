@@ -88,7 +88,7 @@ export function ProductForm({ initial, isNew, d, lang, onSave, onCancel }: { ini
 
   const save = () => {
     const any = p.name.ar.trim() || p.name.tr.trim() || p.name.en.trim();
-    const variants = p.variants.filter((v) => v.size_ml > 0 && v.price > 0).sort((a, b) => a.size_ml - b.size_ml);
+    const variants = p.variants.filter((v) => v.price > 0).map((v) => ({ ...v, size_ml: v.size_ml > 0 ? v.size_ml : 0 })).sort((a, b) => a.size_ml - b.size_ml);
     if (!any || !p.images.length || !variants.length) {
       setErr(d.required);
       return;

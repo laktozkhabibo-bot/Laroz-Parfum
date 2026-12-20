@@ -22,6 +22,19 @@ export function srcSet(p: string) {
   return `${thumb(p)} 400w, ${asset(p)} 900w`;
 }
 
+/** "عتيج ـ Ateej" → Arabic part for ar, Latin part for tr/en */
+export function brandLabel(brand: string | null | undefined, locale: Locale) {
+  if (!brand) return "";
+  const parts = brand.split(/\s+ـ\s+/).map((s) => s.trim()).filter(Boolean);
+  if (parts.length < 2) return brand.trim();
+  const latin = parts.find((s) => /[A-Za-z]/.test(s) && !/[\u0600-\u06FF]/.test(s)) ?? parts[1];
+  const arabic = parts.find((s) => /[\u0600-\u06FF]/.test(s)) ?? parts[0];
+  return locale === "ar" ? arabic : latin;
+}
+
+/** size_ml = 0 means "size not specified" (not available from the shop's site) */
+export const sizeLabel = (ml: number) => (ml > 0 ? `${ml} ml` : "");
+
 export function variantPrice(p: Pick<Product, "discount_percent">, v: Variant) {
   if (p.discount_percent && p.discount_percent > 0) {
     return { price: Math.round(v.price * (1 - p.discount_percent / 100)), compare: v.price };

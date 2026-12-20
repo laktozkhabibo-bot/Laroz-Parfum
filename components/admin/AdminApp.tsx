@@ -205,7 +205,7 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-medium">{loc(p.name, lang)}</p>
                       <p className="truncate text-xs text-muted">
-                        {p.categories.map((c) => msgs.categories[c]).join(" · ")} · <span dir="ltr">{p.variants.map((v) => `${v.size_ml}ml`).join("/")}</span>
+                        {p.categories.map((c) => msgs.categories[c]).join(" · ")} · <span dir="ltr">{p.variants.filter((v) => v.size_ml > 0).map((v) => `${v.size_ml}ml`).join("/")}</span>
                       </p>
                       <p className="text-sm text-gold-light" dir="ltr" style={{ textAlign: "start" }}>
                         {formatPrice(price, lang)}
@@ -272,7 +272,7 @@ function Dashboard({ lang, langSwitch, onLogout }: { lang: AdminLang; langSwitch
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={thumb(i.image) || asset(i.image)} alt="" className="h-10 w-10 rounded-lg bg-ivory-soft object-cover" />
                         <span className="flex-1">
-                          {loc(i.name, lang)} <span className="text-muted" dir="ltr">· {i.size_ml}ml × {i.qty}</span>
+                          {loc(i.name, lang)} <span className="text-muted" dir="ltr">· {i.size_ml > 0 ? `${i.size_ml}ml ` : ""}× {i.qty}</span>
                         </span>
                         <span dir="ltr">{formatPrice(i.unit_price * i.qty, lang)}</span>
                       </li>

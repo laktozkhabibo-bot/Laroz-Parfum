@@ -8,7 +8,7 @@ import { cart, useCart, useMounted } from "@/lib/store";
 import { addOrder, newOrderId } from "@/lib/orders";
 import { PROVINCES, SANLIURFA_DISTRICTS } from "@/lib/provinces";
 import { formatPrice, loc } from "@/lib/i18n";
-import { thumb } from "@/lib/catalog";
+import { sizeLabel, thumb } from "@/lib/catalog";
 import { cartTotals } from "./CartDrawer";
 import { IconCash, IconCheck } from "./Icons";
 
@@ -170,7 +170,7 @@ export function Checkout() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{loc(i.name, locale)}</span>
-                  <span className="text-xs text-muted" dir="ltr">{i.size_ml} ml</span>
+                  <span className="text-xs text-muted" dir="ltr">{sizeLabel(i.size_ml)}</span>
                 </span>
                 <span className="text-sm tabular-nums" dir="ltr">{formatPrice(i.unit_price * i.qty, locale)}</span>
               </li>

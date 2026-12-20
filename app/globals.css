@@ -69,6 +69,7 @@ html[lang="ar"] .font-display {
   background: linear-gradient(90deg, transparent, var(--c-gold), transparent);
 }
 
+@layer components {
 /* ───── Buttons with a golden shine sweeping across ───── */
 .btn-gold {
   position: relative;
@@ -110,6 +111,8 @@ html[lang="ar"] .font-display {
 }
 .btn-ghost:active {
   transform: scale(0.97);
+}
+
 }
 
 /* ───── Hero entrance (pure CSS → runs on first paint, no JS wait) ───── */
@@ -174,6 +177,7 @@ html.js [data-reveal]:not([data-in]) {
   }
 }
 
+@layer components {
 /* ───── Skeleton / image loading shimmer ───── */
 .skeleton {
   position: relative;
@@ -193,6 +197,8 @@ html.js [data-reveal]:not([data-in]) {
     transform: translateX(100%);
   }
 }
+}
+
 .img-fade {
   opacity: 0;
   transition: opacity 0.5s var(--ease-lux), transform 0.7s var(--ease-lux);

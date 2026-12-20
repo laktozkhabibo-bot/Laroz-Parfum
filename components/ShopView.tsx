@@ -34,7 +34,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
     const hi = ps.length ? Math.ceil(Math.max(...ps) / 50) * 50 : 1000;
     return { lo, hi: Math.max(hi, lo + 50) };
   }, [base]);
-  const allSizes = useMemo(() => [...new Set(base.flatMap((p) => p.variants.map((v) => v.size_ml)))].sort((a, b) => a - b), [base]);
+  const allSizes = useMemo(() => [...new Set(base.flatMap((p) => p.variants.map((v) => v.size_ml)))].filter((s) => s > 0).sort((a, b) => a - b), [base]);
 
   const [q, setQ] = useState("");
   const [cats, setCats] = useState<CategorySlug[]>([]);
@@ -147,6 +147,16 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
           ✦ {t("nav.offers")}
         </Chip>
       </div>
+      <div className="md:hidden">
+        <p className="mb-3 text-xs tracking-[0.25em] text-gold">{t("shop.sort")}</p>
+        <div className="flex flex-wrap gap-2">
+          {(["new", "asc", "desc"] as const).map((s) => (
+            <Chip key={s} on={sort === s} onClick={() => setSort(s)}>
+              {t(`shop.${{ new: "newest", asc: "priceAsc", desc: "priceDesc" }[s]}`)}
+            </Chip>
+          ))}
+        </div>
+      </div>
       {activeCount > 0 && (
         <button onClick={clear} className="text-sm text-gold underline underline-offset-4">
           {t("shop.clear")}
@@ -167,7 +177,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
 
       {/* search + sort bar */}
       <div className="sticky top-16 z-20 -mx-5 mb-6 flex gap-2 bg-ink/85 px-5 py-3 backdrop-blur-xl md:static md:mx-0 md:bg-transparent md:px-0 md:backdrop-blur-none">
-        <label className="relative flex-1">
+        <label className="relative min-w-0 flex-1">
           <IconSearch size={18} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
           <input
             ref={searchRef}
@@ -187,7 +197,7 @@ export function ShopView({ category, title }: { category?: CategorySlug; title: 
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
           aria-label={t("shop.sort")}
-          className="h-12 max-w-[42%] rounded-full border border-ivory/15 bg-ink-soft px-4 text-sm text-ivory focus:border-gold focus:outline-none md:max-w-none"
+          className="hidden h-12 rounded-full border border-ivory/15 bg-ink-soft px-4 text-sm text-ivory focus:border-gold focus:outline-none md:block"
         >
           <option value="new">{t("shop.newest")}</option>
           <option value="asc">{t("shop.priceAsc")}</option>
