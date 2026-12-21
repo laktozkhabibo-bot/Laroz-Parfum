@@ -28,7 +28,7 @@ export default async function PolicyPage({ params }: Props) {
   const blocks = policies[slug as PolicySlug];
   return (
     <>
-      <PageHero locale={locale} title={t(`pages.${slug}`)} />
+      <PageHero locale={locale} title={t(`pages.${slug}`)} image="/photos/oil.webp" />
       <section className="mx-auto max-w-3xl px-5 pt-12 md:px-8 md:pt-16">
         {locale !== "ar" && <p className="mb-6 rounded-2xl bg-gold-soft/60 px-4 py-3 text-sm text-fg/80">{t("pages.arabicOnly")}</p>}
         {slug === "returns" && <p className="mb-6 rounded-2xl border border-fg/10 bg-card px-4 py-3 text-sm leading-7 text-muted">{t("pages.returnNote")}</p>}

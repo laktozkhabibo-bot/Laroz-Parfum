@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: Props) {
   ];
   return (
     <>
-      <PageHero locale={locale} title={t("nav.about")} />
+      <PageHero locale={locale} title={t("nav.about")} image="/photos/gold.webp" />
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 pt-14 md:grid-cols-[1.15fr_1fr] md:gap-16 md:px-8 md:pt-20">
         <div data-reveal>
@@ -47,20 +47,23 @@ export default async function AboutPage({ params }: Props) {
           </Link>
         </div>
 
-        {/* geometric composition: their own logo inside slowly turning rings */}
-        <div data-reveal="scale" className="relative mx-auto aspect-square w-[min(84vw,460px)]">
-          <div className="absolute inset-0 rounded-[48px] bg-night" />
-          <div className="dots-light absolute inset-0 rounded-[48px]" />
-          <div className="absolute inset-[12%] rounded-full border border-white/10" />
-          <div className="orbit-dashed absolute inset-[18%] rounded-full">
-            <span className="orbit-dot" />
-          </div>
-          <div className="absolute inset-[28%] grid place-items-center rounded-full bg-white shadow-[0_30px_70px_-30px_rgba(0,0,0,.8)]">
+        {/* photo with the shop's own logo on a card */}
+        <div data-reveal="scale" className="relative mx-auto w-[min(84vw,460px)]">
+          <div className="aspect-[4/5] overflow-hidden rounded-[36px] bg-night shadow-[0_40px_80px_-40px_rgba(35,35,35,.7)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(theme.logo.full)} alt="Laroz Parfum" width={300} height={300} className="h-[72%] w-[72%] object-contain" />
+            <img
+              src={asset("/photos/amber.webp")}
+              srcSet={`${asset("/photos/amber-800.webp")} 800w, ${asset("/photos/amber.webp")} 1600w`}
+              sizes="(min-width: 768px) 460px, 84vw"
+              alt=""
+              loading="lazy"
+              className="img-fade h-full w-full object-cover"
+            />
           </div>
-          <div className="absolute -bottom-5 -start-3 h-24 w-24 rotate-12 rounded-[26px] bg-gold md:h-28 md:w-28" />
-          <div className="absolute -end-4 top-10 h-14 w-14 rounded-full border-[10px] border-gold-soft" />
+          <div className="absolute -bottom-8 start-6 grid h-32 w-32 place-items-center rounded-[28px] bg-white p-4 shadow-[0_24px_50px_-24px_rgba(35,35,35,.55)] ring-1 ring-fg/[.06] md:h-36 md:w-36">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(theme.logo.full)} alt="Laroz Parfum" width={300} height={300} className="h-full w-full object-contain" />
+          </div>
         </div>
       </section>
 

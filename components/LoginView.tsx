@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/catalog";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
@@ -28,11 +29,15 @@ export function LoginView() {
       <div className="enter grid overflow-hidden rounded-[30px] bg-card shadow-[0_40px_90px_-50px_rgba(35,35,35,.5)] ring-1 ring-fg/[.06] md:grid-cols-[1fr_1.1fr]">
         {/* brand side */}
         <div className="on-dark relative isolate hidden flex-col justify-between overflow-hidden bg-night p-10 text-white md:flex">
-          <div className="dots absolute inset-0 -z-10 opacity-60" />
-          <div className="orbit-dashed absolute -bottom-28 -end-28 -z-10 h-80 w-80 rounded-full">
-            <span className="orbit-dot" />
-          </div>
-          <div className="absolute -bottom-10 -end-10 -z-10 h-40 w-40 rounded-full border-[22px] border-gold/25" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset("/photos/amber.webp")}
+            srcSet={`${asset("/photos/amber-800.webp")} 800w, ${asset("/photos/amber.webp")} 1600w`}
+            sizes="480px"
+            alt=""
+            className="photo-settle absolute inset-0 -z-20 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(24,24,24,.55),rgba(24,24,24,.72)_45%,rgba(24,24,24,.94))]" />
           <Logo light />
           <div>
             <p className="eyebrow">Laroz Parfum</p>

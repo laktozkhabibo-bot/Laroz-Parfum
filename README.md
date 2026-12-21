@@ -12,6 +12,7 @@
 | رقم واتساب، العنوان، رسوم الشحن، وضع العرض (noindex) | `site.config.ts` |
 | النصوص بالعربية / التركية / الإنجليزية | `messages/ar.json`, `messages/tr.json`, `messages/en.json` |
 | أيقونة المتصفح | `app/icon.svg` |
+| صور الخلفيات في الصفحات الداخلية (من Unsplash، رخصة مجانية للاستخدام التجاري) | `public/photos/` |
 
 ## أوامر
 

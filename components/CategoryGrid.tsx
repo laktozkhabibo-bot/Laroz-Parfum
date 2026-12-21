@@ -66,8 +66,14 @@ export function CategoryGrid({ locale, showCount = false }: { locale: Locale; sh
         style={{ ["--i" as string]: CATEGORY_SLUGS.length }}
         className="lift on-dark group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-[26px] bg-night p-4 text-white md:p-6"
       >
-        <div className="dots absolute inset-0 -z-10" />
-        <div className="absolute -end-10 -top-10 -z-10 h-40 w-40 rounded-full border-[18px] border-gold/25 transition-transform duration-[1.2s] group-hover:scale-110 md:h-56 md:w-56" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={asset("/photos/oil-800.webp")}
+          alt=""
+          loading="lazy"
+          className="img-fade absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-[1.06]"
+        />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(24,24,24,.92),rgba(24,24,24,.6)_55%,rgba(24,24,24,.62))]" />
         <span className="font-display text-4xl text-gold md:text-6xl" dir="ltr">
           {products.filter((p) => p.visible).length}
         </span>

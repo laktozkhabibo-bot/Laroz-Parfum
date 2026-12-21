@@ -2,8 +2,8 @@ import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { getMessages, translate, isLocale, loc, formatPrice } from "@/lib/i18n";
-import { asset, brandLabel, CATEGORY_SLUGS, minPrice, productHref } from "@/lib/catalog";
+import { getMessages, translate, isLocale } from "@/lib/i18n";
+import { asset, brandLabel, CATEGORY_SLUGS } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
 import { products } from "@/data/products";
 import { site } from "@/site.config";
@@ -12,7 +12,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { ProductRail } from "@/components/ProductRail";
 import { JsonLd } from "@/components/JsonLd";
 import { CategoryGrid } from "@/components/CategoryGrid";
-import { HeroStage, type Scene, type Showcase } from "@/components/home/HeroStage";
+import { HeroStage, type Scene } from "@/components/home/HeroStage";
 import { Ribbon } from "@/components/home/Ribbon";
 import { CountUp } from "@/components/home/CountUp";
 import { IconArrow, IconCash, IconClock, IconGift, IconPin, IconTruck, IconWhatsApp, IconSparkle, IconDrop, IconFlower } from "@/components/Icons";
@@ -55,15 +55,6 @@ export default async function Home({ params }: Props) {
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
   };
 
-  const visible = products.filter((p) => p.visible && p.images.length);
-  const slugs = new Set(products.map((p) => p.slug));
-  const showcase: Showcase[] = [...visible.filter((p) => p.is_bestseller), ...visible.filter((p) => !p.is_bestseller)].slice(0, 6).map((p) => ({
-    id: p.id,
-    name: loc(p.name, locale),
-    price: formatPrice(minPrice(p).price, locale),
-    image: p.images[0],
-    href: productHref(locale, p, slugs),
-  }));
   const sceneKeys = ["men", "oud", "world", "women"].filter((k) => fs.existsSync(path.join(process.cwd(), "public", "scenes", `${k}.webp`)));
   const scenes: Scene[] = sceneKeys.map((k) => ({
     key: k,
@@ -77,7 +68,7 @@ export default async function Home({ params }: Props) {
       <JsonLd data={localBusiness} />
 
       {/* ───────── HERO ───────── */}
-      <HeroStage scenes={scenes} showcase={showcase} wa={wa} />
+      <HeroStage scenes={scenes} wa={wa} />
 
       {/* ───────── RIBBON ───────── */}
       <Ribbon />
@@ -96,7 +87,6 @@ export default async function Home({ params }: Props) {
 
       {/* ───────── WHY LAROZ (bento) ───────── */}
       <section className="relative mt-24 overflow-hidden bg-sand/60 py-20 md:mt-32 md:py-28">
-        <div className="dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-[1fr_1.15fr] md:gap-16 md:px-8">
           <div data-reveal>
             <p className="eyebrow">{t("home.aboutEyebrow")}</p>
@@ -158,7 +148,6 @@ export default async function Home({ params }: Props) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={asset("/scenes/oud.webp")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25" />
         )}
-        <div className="lines absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-5 md:grid-cols-4 md:px-8">
           {[
             { n: products.filter((p) => p.visible).length, label: t("home.statPerfumes"), icon: <IconDrop size={22} /> },
@@ -193,11 +182,21 @@ export default async function Home({ params }: Props) {
 
       {/* ───────── CTA ───────── */}
       <section className="mx-auto max-w-7xl px-5 pt-24 md:px-8 md:pt-32">
-        <div data-reveal="scale" className="relative isolate overflow-hidden rounded-[32px] bg-gold px-6 py-12 md:px-14 md:py-16">
-          <div className="dots absolute inset-0 -z-10 opacity-60" />
-          <div className="absolute -end-16 -top-16 -z-10 h-64 w-64 rounded-full border-[28px] border-white/15 md:h-80 md:w-80" />
-          <div className="absolute -bottom-20 end-40 -z-10 h-40 w-40 rounded-full border-[18px] border-night/10" />
-          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div data-reveal="scale" className="group relative isolate overflow-hidden rounded-[32px] bg-gold px-6 py-12 md:px-14 md:py-16">
+          {/* photo on the far side, melting into the gold */}
+          <div className="absolute inset-y-0 end-0 -z-10 hidden w-[46%] overflow-hidden md:block" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset("/photos/gold.webp")}
+              srcSet={`${asset("/photos/gold-800.webp")} 800w, ${asset("/photos/gold.webp")} 1600w`}
+              sizes="46vw"
+              alt=""
+              loading="lazy"
+              className="img-fade h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-out)] group-hover:scale-[1.04]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_35%,var(--c-gold))] ltr:bg-[linear-gradient(to_left,transparent_35%,var(--c-gold))]" />
+          </div>
+          <div className="flex flex-col gap-8 md:max-w-[58%]">
             <div className="max-w-xl">
               <h2 className="font-display text-[1.9rem] leading-tight text-night md:text-[2.7rem]">{t("home.ctaTitle")}</h2>
               <p className="mt-3 text-[15px] leading-7 text-night/75 md:text-base">{t("home.ctaText")}</p>

@@ -1,18 +1,27 @@
 import Link from "next/link";
 import { getMessages, translate } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
+import { asset } from "@/lib/catalog";
 import { IconChevron } from "./Icons";
 
-/** Charcoal banner at the top of inner pages: title + breadcrumb, with quiet geometry. */
-export function PageHero({ locale, title, sub }: { locale: Locale; title: string; sub?: string }) {
+/** Banner at the top of inner pages: title + breadcrumb over a darkened photo. `image` is a path under /public with a "-800" twin. */
+export function PageHero({ locale, title, sub, image = "/photos/amber.webp" }: { locale: Locale; title: string; sub?: string; image?: string }) {
   const t = (k: string) => translate(getMessages(locale), k);
   return (
     <section className="on-dark relative isolate overflow-hidden bg-night text-white">
-      <div className="lines absolute inset-0 -z-10" />
-      <div className="absolute -end-24 -top-24 -z-10 h-72 w-72 rounded-full border border-white/10 md:h-96 md:w-96" />
-      <div className="orbit-dashed absolute -end-10 -top-10 -z-10 h-44 w-44 rounded-full md:h-64 md:w-64" />
-      <div className="absolute -bottom-16 start-[30%] -z-10 h-32 w-32 rotate-45 rounded-[28px] border border-gold/25" />
-      <div className="mx-auto max-w-7xl px-5 pt-12 pb-20 md:px-8 md:pt-16 md:pb-24">
+      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={asset(image)}
+          srcSet={`${asset(image.replace(/\.webp$/, "-800.webp"))} 800w, ${asset(image)} 1600w`}
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          className="photo-settle h-full w-full object-cover object-[50%_45%]"
+        />
+        <div className="hero-shade absolute inset-0" />
+      </div>
+      <div className="mx-auto max-w-7xl px-5 pt-14 pb-24 md:px-8 md:pt-24 md:pb-32">
         <nav aria-label="breadcrumb" className="enter flex items-center gap-1.5 text-xs text-white/60">
           <Link href={`/${locale}/`} className="hover:text-gold">{t("nav.home")}</Link>
           <IconChevron size={14} className="rtl:rotate-180" />

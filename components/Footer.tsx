@@ -33,9 +33,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="on-dark relative mt-28 overflow-hidden bg-night text-white">
-      <div className="lines pointer-events-none absolute inset-0 opacity-60" />
       <div className="absolute inset-x-0 top-0 h-1 bg-gold" />
-      <div className="pointer-events-none absolute -bottom-24 -end-24 h-72 w-72 rounded-full border-[28px] border-white/[.03]" />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-[1.25fr_1fr_1fr_1.35fr] lg:gap-10">
         <div className="col-span-2 lg:col-span-1">
